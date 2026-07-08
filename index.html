@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+
+<html  dir="ltr" lang="es" xml:lang="es">
+<head>
+    <title>1.3.3.  Crea tu Juego &quot;Misión Quirófano&quot; con IA - Paso a paso | saludIA</title>
+    <link rel="shortcut icon" href="https://campus.saludia.academy/pluginfile.php/1/core_admin/favicon/64x64/1783232763/Campus_Visual_icono.png" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="moodle, 1.3.3.  Crea tu Juego &quot;Misión Quirófano&quot; con IA - Paso a paso | saludIA" />
+<link rel="stylesheet" type="text/css" href="https://campus.saludia.academy/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css" /><script id="firstthemesheet" type="text/css">/** Required in order to fix style inclusion problems in IE with YUI **/</script><link rel="stylesheet" type="text/css" href="https://campus.saludia.academy/theme/styles.php/boost/1783232763_1783232824/all" />
+<script>
+//<![CDATA[
+var M = {}; M.yui = {};
+M.pageloadstarttime = new Date();
+M.cfg = {"wwwroot":"https:\/\/campus.saludia.academy","apibase":"https:\/\/campus.saludia.academy\/r.php\/api","homeurl":{},"sesskey":"CEtTnOoFtw","sessiontimeout":"28800","sessiontimeoutwarning":"1200","themerev":"1783232763","slasharguments":1,"theme":"boost","iconsystemmodule":"core\/icon_system_fontawesome","jsrev":"1783232763","admin":"admin","svgicons":true,"usertimezone":"Europa\/Madrid","language":"es","courseId":12,"courseContextId":2836,"contextid":2965,"contextInstanceId":2200,"langrev":1783232765,"templaterev":"1783232763","siteId":1,"userId":114};var yui1ConfigFn = function(me) {if(/-skin|reset|fonts|grids|base/.test(me.name)){me.type='css';me.path=me.path.replace(/\.js/,'.css');me.path=me.path.replace(/\/yui2-skin/,'/assets/skins/sam/yui2-skin')}};
+var yui2ConfigFn = function(me) {var parts=me.name.replace(/^moodle-/,'').split('-'),component=parts.shift(),module=parts[0],min='-min';if(/-(skin|core)$/.test(me.name)){parts.pop();me.type='css';min=''}
+if(module){var filename=parts.join('-');me.path=component+'/'+module+'/'+filename+min+'.'+me.type}else{me.path=component+'/'+component+'.'+me.type}};
+YUI_config = {"debug":false,"base":"https:\/\/campus.saludia.academy\/lib\/yuilib\/3.18.1\/","comboBase":"https:\/\/campus.saludia.academy\/theme\/yui_combo.php?","combine":true,"filter":null,"insertBefore":"firstthemesheet","groups":{"yui2":{"base":"https:\/\/campus.saludia.academy\/lib\/yuilib\/2in3\/2.9.0\/build\/","comboBase":"https:\/\/campus.saludia.academy\/theme\/yui_combo.php?","combine":true,"ext":false,"root":"2in3\/2.9.0\/build\/","patterns":{"yui2-":{"group":"yui2","configFn":yui1ConfigFn}}},"moodle":{"name":"moodle","base":"https:\/\/campus.saludia.academy\/theme\/yui_combo.php?m\/1783232763\/","combine":true,"comboBase":"https:\/\/campus.saludia.academy\/theme\/yui_combo.php?","ext":false,"root":"m\/1783232763\/","patterns":{"moodle-":{"group":"moodle","configFn":yui2ConfigFn}},"filter":null,"modules":{"moodle-core-lockscroll":{"requires":["plugin","base-build"]},"moodle-core-maintenancemodetimer":{"requires":["base","node"]},"moodle-core-dragdrop":{"requires":["base","node","io","dom","dd","event-key","event-focus","moodle-core-notification"]},"moodle-core-handlebars":{"condition":{"trigger":"handlebars","when":"after"}},"moodle-core-notification":{"requires":["moodle-core-notification-dialogue","moodle-core-notification-alert","moodle-core-notification-confirm","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-core-notification-dialogue":{"requires":["base","node","panel","escape","event-key","dd-plugin","moodle-core-widget-focusafterclose","moodle-core-lockscroll"]},"moodle-core-notification-alert":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-confirm":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-exception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-ajaxexception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-blocks":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification"]},"moodle-core-chooserdialogue":{"requires":["base","panel","moodle-core-notification"]},"moodle-core-event":{"requires":["event-custom"]},"moodle-core-actionmenu":{"requires":["base","event","node-event-simulate"]},"moodle-core_availability-form":{"requires":["base","node","event","event-delegate","panel","moodle-core-notification-dialogue","json"]},"moodle-course-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-course-coursebase","moodle-course-util"]},"moodle-course-categoryexpander":{"requires":["node","event-key"]},"moodle-course-util":{"requires":["node"],"use":["moodle-course-util-base"],"submodules":{"moodle-course-util-base":{},"moodle-course-util-section":{"requires":["node","moodle-course-util-base"]},"moodle-course-util-cm":{"requires":["node","moodle-course-util-base"]}}},"moodle-course-management":{"requires":["base","node","io-base","moodle-core-notification-exception","json-parse","dd-constrain","dd-proxy","dd-drop","dd-delegate","node-event-delegate"]},"moodle-form-shortforms":{"requires":["node","base","selector-css3","moodle-core-event"]},"moodle-form-dateselector":{"requires":["base","node","overlay","calendar"]},"moodle-question-searchform":{"requires":["base","node"]},"moodle-question-chooser":{"requires":["moodle-core-chooserdialogue"]},"moodle-availability_completion-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_date-form":{"requires":["base","node","event","io","moodle-core_availability-form"]},"moodle-availability_grade-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_group-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_grouping-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_profile-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-mod_assign-history":{"requires":["node","transition"]},"moodle-mod_quiz-questionchooser":{"requires":["moodle-core-chooserdialogue","moodle-mod_quiz-util","querystring-parse"]},"moodle-mod_quiz-quizbase":{"requires":["base","node"]},"moodle-mod_quiz-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-base","moodle-mod_quiz-util-page","moodle-mod_quiz-util-slot","moodle-course-util"]},"moodle-mod_quiz-autosave":{"requires":["base","node","event","event-valuechange","node-event-delegate","io-form","datatype-date-format"]},"moodle-mod_quiz-toolboxes":{"requires":["base","node","event","event-key","io","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-slot","moodle-core-notification-ajaxexception"]},"moodle-mod_quiz-modform":{"requires":["base","node","event"]},"moodle-mod_quiz-util":{"requires":["node","moodle-core-actionmenu"],"use":["moodle-mod_quiz-util-base"],"submodules":{"moodle-mod_quiz-util-base":{},"moodle-mod_quiz-util-slot":{"requires":["node","moodle-mod_quiz-util-base"]},"moodle-mod_quiz-util-page":{"requires":["node","moodle-mod_quiz-util-base"]}}},"moodle-message_airnotifier-toolboxes":{"requires":["base","node","io"]},"moodle-editor_atto-editor":{"requires":["node","transition","io","overlay","escape","event","event-simulate","event-custom","node-event-html5","node-event-simulate","yui-throttle","moodle-core-notification-dialogue","moodle-editor_atto-rangy","handlebars","timers","querystring-stringify"]},"moodle-editor_atto-plugin":{"requires":["node","base","escape","event","event-outside","handlebars","event-custom","timers","moodle-editor_atto-menu"]},"moodle-editor_atto-menu":{"requires":["moodle-core-notification-dialogue","node","event","event-custom"]},"moodle-editor_atto-rangy":{"requires":[]},"moodle-report_eventlist-eventfilter":{"requires":["base","event","node","node-event-delegate","datatable","autocomplete","autocomplete-filters"]},"moodle-report_loglive-fetchlogs":{"requires":["base","event","node","io","node-event-delegate"]},"moodle-gradereport_history-userselector":{"requires":["escape","event-delegate","event-key","handlebars","io-base","json-parse","moodle-core-notification-dialogue"]},"moodle-qbank_editquestion-chooser":{"requires":["moodle-core-chooserdialogue"]},"moodle-tool_lp-dragdrop-reorder":{"requires":["moodle-core-dragdrop"]},"moodle-assignfeedback_editpdf-editor":{"requires":["base","event","node","io","graphics","json","event-move","event-resize","transition","querystring-stringify-simple","moodle-core-notification-dialog","moodle-core-notification-alert","moodle-core-notification-warning","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-atto_accessibilitychecker-button":{"requires":["color-base","moodle-editor_atto-plugin"]},"moodle-atto_accessibilityhelper-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_align-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_bold-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_charmap-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_clear-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_collapse-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_emojipicker-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_emoticon-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_equation-button":{"requires":["moodle-editor_atto-plugin","moodle-core-event","io","event-valuechange","tabview","array-extras"]},"moodle-atto_h5p-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_html-codemirror":{"requires":["moodle-atto_html-codemirror-skin"]},"moodle-atto_html-beautify":{},"moodle-atto_html-button":{"requires":["promise","moodle-editor_atto-plugin","moodle-atto_html-beautify","moodle-atto_html-codemirror","event-valuechange"]},"moodle-atto_image-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_indent-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_italic-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_link-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-usedfiles":{"requires":["node","escape"]},"moodle-atto_managefiles-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_media-button":{"requires":["moodle-editor_atto-plugin","moodle-form-shortforms"]},"moodle-atto_noautolink-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_orderedlist-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_recordrtc-recording":{"requires":["moodle-atto_recordrtc-button"]},"moodle-atto_recordrtc-button":{"requires":["moodle-editor_atto-plugin","moodle-atto_recordrtc-recording"]},"moodle-atto_rtl-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_strike-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_subscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_superscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_table-button":{"requires":["moodle-editor_atto-plugin","moodle-editor_atto-menu","event","event-valuechange"]},"moodle-atto_title-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_underline-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_undo-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_unorderedlist-button":{"requires":["moodle-editor_atto-plugin"]}}},"gallery":{"name":"gallery","base":"https:\/\/campus.saludia.academy\/lib\/yuilib\/gallery\/","combine":true,"comboBase":"https:\/\/campus.saludia.academy\/theme\/yui_combo.php?","ext":false,"root":"gallery\/1783232763\/","patterns":{"gallery-":{"group":"gallery"}}}},"modules":{"core_filepicker":{"name":"core_filepicker","fullpath":"https:\/\/campus.saludia.academy\/lib\/javascript.php\/1783232763\/repository\/filepicker.js","requires":["base","node","node-event-simulate","json","async-queue","io-base","io-upload-iframe","io-form","yui2-treeview","panel","cookie","datatable","datatable-sort","resize-plugin","dd-plugin","escape","moodle-core_filepicker","moodle-core-notification-dialogue"]},"core_comment":{"name":"core_comment","fullpath":"https:\/\/campus.saludia.academy\/lib\/javascript.php\/1783232763\/comment\/comment.js","requires":["base","io-base","node","json","yui2-animation","overlay","escape"]}},"logInclude":[],"logExclude":[],"logLevel":null};
+M.yui.loader = {modules: {}};
+
+//]]>
+</script>
+
+<!-- FUENTE (RUBIK) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<!-- FUENTE (Lora)-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+<!-- FUENTE DE ICONOS PROPIA -->
+<link rel="stylesheet" href="https://static.saludia.academy/fontello/css/fontello.css?=v04">
+<!-- LIBRERÍA LIGHTBOX IMAGEN + VIDEO -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/venobox@2.0.7/dist/venobox.min.css" />
+<!-- ANIMATE.CSS -->
+  <link rel="stylesheet" href="https://static.saludia.academy/animatecss/animate.min.css">
+<!-- SWIPERJS HOJA DE ESTILOS -->
+<link rel="stylesheet" href="https://static.saludia.academy/swiperjs/swiper-bundle.min.css"/>
+
+<script src="https://static.saludia.academy/scripts/sweetalert/sweetalert2@11.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body  id="page-mod-forum-view" class="format-tiles forumtype-qanda  path-mod path-mod-forum safari dir-ltr lang-es yui-skin-sam yui3-skin-sam campus-saludia-academy pagelayout-incourse course-12 context-2965 cmid-2200 cm-type-forum category-2 theme uses-drawers drawer-open-index">
+<div class="toast-wrapper mx-auto py-0 fixed-top" role="status" aria-live="polite"></div>
+<div id="page-wrapper" class="d-print-block">
+
+    <div>
+    <a class="sr-only sr-only-focusable" href="#maincontent">Salta al contenido principal</a>
+</div><script src="https://campus.saludia.academy/lib/javascript.php/1783232763/lib/polyfills/polyfill.js"></script>
+<script src="https://campus.saludia.academy/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js"></script><script src="https://campus.saludia.academy/lib/javascript.php/1783232763/lib/javascript-static.js"></script>
+<script>
+//<![CDATA[
+document.body.className += ' jsenabled';
+//]]>
+</script>
+
+
+
+    <nav class="navbar fixed-top navbar-light bg-white navbar-expand" aria-label="Navegación del sitio">
+        <div class="container-fluid">
+            <button class="navbar-toggler aabtn d-block d-md-none px-1 my-1 border-0" data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-primary">
+                <span class="navbar-toggler-icon"></span>
+                <span class="sr-only">Panel lateral</span>
+            </button>
+    
+            <a href="https://campus.saludia.academy/my/" class="navbar-brand d-none d-md-flex align-items-center m-0 me-4 p-0 aabtn">
+    
+                    <img src="https://campus.saludia.academy/pluginfile.php/1/core_admin/logocompact/300x300/1783232763/Logo_SaludIA_izq_magnore.png" class="logo me-1" alt="saludIA">
+            </a>
+                <div class="primary-navigation">
+                    <nav class="moremenu navigation">
+                        <ul id="moremenu-6a4e7c027a721-navbar-nav" role="menubar" class="nav more-nav navbar-nav">
+                                    <li data-key="home" class="nav-item" role="none" data-forceintomoremenu="false">
+                                                <a role="menuitem" class="nav-link  "
+                                                    href="https://campus.saludia.academy/?redirect=0"
+                                                    
+                                                    
+                                                    data-disableactive="true"
+                                                    tabindex="-1"
+                                                >
+                                                    Página Principal
+                                                </a>
+                                    </li>
+                                    <li data-key="myhome" class="nav-item" role="none" data-forceintomoremenu="false">
+                                                <a role="menuitem" class="nav-link  "
+                                                    href="https://campus.saludia.academy/my/"
+                                                    
+                                                    
+                                                    data-disableactive="true"
+                                                    tabindex="-1"
+                                                >
+                                                    Área personal
+                                                </a>
+                                    </li>
+                                    <li data-key="mycourses" class="nav-item" role="none" data-forceintomoremenu="false">
+                                                <a role="menuitem" class="nav-link  "
+                                                    href="https://campus.saludia.academy/my/courses.php"
+                                                    
+                                                    
+                                                    data-disableactive="true"
+                                                    tabindex="-1"
+                                                >
+                                                    Mis cursos
+                                                </a>
+                                    </li>
+                            <li role="none" class="nav-item dropdown dropdownmoremenu d-none" data-region="morebutton">
+                                <a class="dropdown-toggle nav-link " href="#" id="moremenu-dropdown-6a4e7c027a721" role="menuitem" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="-1">
+                                    Más
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-left" data-region="moredropdown" aria-labelledby="moremenu-dropdown-6a4e7c027a721" role="menu">
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+    
+    
+            <div id="usernavigation" class="navbar-nav ms-auto h-100">
+                    <div id="searchinput-navbar-6a4e7c02826e86a4e7c027bece3" class="simplesearchform">
+    <div class="collapse" id="searchform-navbar">
+        <form autocomplete="off" action="https://campus.saludia.academy/search/index.php" method="get" accept-charset="utf-8" class="mform d-flex flex-wrap align-items-center searchform-navbar">
+                <input type="hidden" name="context" value="2965">
+            <div class="input-group" role="group" aria-labelledby="searchgrouplabel-6a4e7c02826e86a4e7c027bece3">
+                    <span id="searchgrouplabel-6a4e7c02826e86a4e7c027bece3" class="sr-only">Buscar por todo el sitio</span>
+                <label for="searchinput-6a4e7c02826e86a4e7c027bece3">
+                    <span class="sr-only">Buscar</span>
+                </label>
+                    <input type="text"
+                       id="searchinput-6a4e7c02826e86a4e7c027bece3"
+                       class="form-control withclear"
+                       placeholder="Buscar"
+                       aria-label="Buscar"
+                       name="q"
+                       data-region="input"
+                       autocomplete="off"
+                    >
+                    <a class="btn btn-close"
+                        data-action="closesearch"
+                        data-toggle="collapse"
+                        href="#searchform-navbar"
+                        role="button"
+                        title="Cerrar"
+                    >
+                        <i class="icon fa fa-xmark fa-fw " aria-hidden="true" ></i>
+                        <span class="sr-only">Cerrar</span>
+                    </a>
+                <div class="input-group-append">
+                    <button type="submit" class="btn btn-submit" data-action="submit" title="Realizar búsqueda">
+                        <i class="icon fa fa-magnifying-glass fa-fw " aria-hidden="true" ></i>
+                        <span class="sr-only">Realizar búsqueda</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <a
+        class="btn btn-open rounded-0 nav-link"
+        data-toggle="collapse"
+        data-action="opensearch"
+        href="#searchform-navbar"
+        role="button"
+        aria-expanded="false"
+        aria-controls="searchform-navbar"
+        title="Selector de búsqueda de entrada"
+    >
+        <i class="icon fa fa-magnifying-glass fa-fw " aria-hidden="true" ></i>
+        <span class="sr-only">Selector de búsqueda de entrada</span>
+    </a>
+</div>
+                    <div class="divider border-start h-75 align-self-center mx-1"></div>
+                <div class="popover-region collapsed popover-region-notifications"
+    id="nav-notification-popover-container" data-userid="114"
+    data-region="popover-region">
+    <div class="popover-region-toggle nav-link icon-no-margin"
+        data-region="popover-region-toggle"
+        aria-controls="popover-region-container-6a4e7c02837b06a4e7c027bece4"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-label="  Mostrar la ventana de notificaciones con 2 notificaciones nuevas  "
+        title="  Mostrar la ventana de notificaciones con 2 notificaciones nuevas  "
+        tabindex="0"
+        role="button">
+                <i class="icon fa fa-bell fa-fw " aria-hidden="true" ></i>
+        <div
+            class="count-container "
+            data-region="count-container"
+            aria-hidden=true
+        >
+            2
+        </div>
+
+    </div>
+    <div         aria-modal="true"
+        tabindex="-1"
+
+        id="popover-region-container-6a4e7c02837b06a4e7c027bece4"
+        class="popover-region-container"
+        data-region="popover-region-container"
+        aria-hidden="true"
+        aria-label="Ventana de notificación"
+        role="dialog">
+        <div class="popover-region-header-container">
+            <h3 class="popover-region-header-text" data-region="popover-region-header-text">Notificaciones</h3>
+            <div class="popover-region-header-actions" data-region="popover-region-header-actions">        <a class="mark-all-read-button btn btn-sm btn-link m-0 py-0 icon-no-margin"
+           href="#"
+           title="Marcar como leído"
+           data-action="mark-all-read"
+           role="button"
+           aria-label="Marcar como leído">
+            <span class="normal-icon"><i class="icon fa fa-check fa-fw " aria-hidden="true" ></i></span>
+            <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+            <span aria-live="polite" class="sr-only" data-region="notification-read-feedback"></span>
+        </a>
+            <a href="https://campus.saludia.academy/message/notificationpreferences.php"
+               title="Preferencias de notificación"
+               aria-label="Preferencias de notificación"
+               class="btn btn-sm btn-link m-0 py-0 icon-no-margin" >
+                <i class="icon fa fa-gear fa-fw " aria-hidden="true" ></i></a>
+        <button type="button" class="btn btn-sm btn-link m-0 py-0 icon-no-margin" aria-label="Cerrar" title="Cerrar" data-action="close-notification-popover">
+            <i class="icon fa fa-xmark fa-fw " aria-hidden="true" ></i>
+        </button>
+</div>
+        </div>
+        <div class="popover-region-content-container" data-region="popover-region-content-container">
+            <div class="popover-region-content" data-region="popover-region-content">
+                        <div class="all-notifications"
+            data-region="all-notifications"
+            role="log"
+            aria-busy="false"
+            aria-atomic="false"
+            aria-relevant="additions"></div>
+        <div class="empty-message" tabindex="0" data-region="empty-message">No tienes notificaciones</div>
+
+            </div>
+            <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+        </div>
+                <a class="see-all-link"
+                    href="https://campus.saludia.academy/message/output/popup/notifications.php">
+                    <div class="popover-region-footer-container">
+                        <div class="popover-region-seeall-text">Ver todo</div>
+                    </div>
+                </a>
+    </div>
+</div><div class="popover-region collapsed" data-region="popover-region-messages">
+    <a
+        id="message-drawer-toggle-6a4e7c0283d606a4e7c027bece5"
+        class="nav-link popover-region-toggle position-relative icon-no-margin"
+        href="#"
+        aria-label="Mostrar/ocultar cajón de mensajería"
+        title="Mostrar/ocultar cajón de mensajería"
+        role="button"
+        aria-expanded="false"
+        aria-describedby="unread-messages-count-6a4e7c0283d606a4e7c027bece5"
+    >
+        <i class="icon fa fa-message fa-fw " aria-hidden="true" ></i>
+        <div
+            class="count-container hidden"
+            data-region="count-container"
+        >
+            <span aria-hidden="true">0</span>
+            <span class="sr-only" id="unread-messages-count-6a4e7c0283d606a4e7c027bece5">Hay 0 conversaciones sin leer</span>
+        </div>
+    </a>
+    <span class="sr-only sr-only-focusable" data-region="jumpto" tabindex="-1"></span></div>
+                <div class="d-flex align-items-stretch usermenu-container" data-region="usermenu">
+                        <div class="usermenu">
+                                <div class="dropdown show">
+                                    <a href="#" role="button" id="user-menu-toggle" data-toggle="dropdown" aria-label="Menú de usuario"
+                                       aria-haspopup="true" aria-controls="user-action-menu" class="btn dropdown-toggle">
+                                        <span class="userbutton">
+                                            <span class="avatars">
+                                                    <span class="avatar current">
+                                                        <img src="https://campus.saludia.academy/pluginfile.php/3542/user/icon/boost/f2?rev=83090" class="userpicture" width="35" height="35" alt="" />
+                                                    </span>
+                                            </span>
+                                        </span>
+                                    </a>
+                                    <div id="user-action-menu" class="dropdown-menu dropdown-menu-right">
+                                        <div id="usermenu-carousel" class="carousel slide" data-touch="false" data-interval="false" data-keyboard="false">
+                                            <div class="carousel-inner">
+                                                <div id="carousel-item-main" class="carousel-item active" role="menu" tabindex="-1" aria-label="Usuario">
+                                                            <a href="https://campus.saludia.academy/user/profile.php" class="dropdown-item" role="menuitem" tabindex="-1">
+                                                                    
+                                                                Perfil
+                                                            </a>
+                                                        
+                                                            <a href="https://campus.saludia.academy/grade/report/overview/index.php" class="dropdown-item" role="menuitem" tabindex="-1">
+                                                                    
+                                                                Calificaciones
+                                                            </a>
+                                                        
+                                                            <a href="https://campus.saludia.academy/calendar/view.php?view=month" class="dropdown-item" role="menuitem" tabindex="-1">
+                                                                    
+                                                                Calendario
+                                                            </a>
+                                                        
+                                                            <a href="https://campus.saludia.academy/reportbuilder/index.php" class="dropdown-item" role="menuitem" tabindex="-1">
+                                                                    
+                                                                Informes
+                                                            </a>
+                                                        
+                                                        <div class="dropdown-divider"></div>
+                                                            <a href="https://campus.saludia.academy/user/preferences.php" class="dropdown-item" role="menuitem" tabindex="-1">
+                                                                    
+                                                                Preferencias
+                                                            </a>
+                                                        <div class="dropdown-divider"></div>
+                                                            <a href="https://campus.saludia.academy/login/logout.php?sesskey=CEtTnOoFtw" class="dropdown-item" role="menuitem" tabindex="-1">
+                                                                    
+                                                                Cerrar sesión
+                                                            </a>
+                                                        
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+                </div>
+                
+            </div>
+        </div>
+    </nav>
+    
+
+<div  class="drawer drawer-left drawer-primary d-print-none not-initialized" data-region="fixed-drawer" id="theme_boost-drawers-primary" data-preference="" data-state="show-drawer-primary" data-forceopen="0" data-close-on-resize="1">
+    <div class="drawerheader">
+        <button
+            class="btn drawertoggle icon-no-margin hidden"
+            data-toggler="drawers"
+            data-action="closedrawer"
+            data-target="theme_boost-drawers-primary"
+            data-toggle="tooltip"
+            data-placement="right"
+            title="Cerrar caja"
+            aria-label="Cerrar caja"
+        >
+            <i class="icon fa fa-xmark fa-fw " aria-hidden="true" ></i>
+        </button>
+                <a
+            href="https://campus.saludia.academy/my/"
+            title="saludIA"
+            data-region="site-home-link"
+            class="aabtn text-reset d-flex align-items-center py-1 h-100"
+        >
+                <img src="https://campus.saludia.academy/pluginfile.php/1/core_admin/logocompact/300x300/1783232763/Logo_SaludIA_izq_magnore.png" class="logo py-1 h-100" alt="saludIA">
+        </a>
+
+        <div class="drawerheadercontent hidden">
+            
+        </div>
+    </div>
+    <div class="drawercontent drag-container" data-usertour="scroller">
+                <div class="list-group">
+                <a href="https://campus.saludia.academy/?redirect=0" class="list-group-item list-group-item-action  " >
+                    Página Principal
+                </a>
+                <a href="https://campus.saludia.academy/my/" class="list-group-item list-group-item-action  " >
+                    Área personal
+                </a>
+                <a href="https://campus.saludia.academy/my/courses.php" class="list-group-item list-group-item-action  " >
+                    Mis cursos
+                </a>
+        </div>
+
+    </div>
+</div>
+        <div  class="drawer drawer-left show d-print-none not-initialized" data-region="fixed-drawer" id="theme_boost-drawers-courseindex" data-preference="drawer-open-index" data-state="show-drawer-left" data-forceopen="0" data-close-on-resize="0">
+    <div class="drawerheader">
+        <button
+            class="btn drawertoggle icon-no-margin hidden"
+            data-toggler="drawers"
+            data-action="closedrawer"
+            data-target="theme_boost-drawers-courseindex"
+            data-toggle="tooltip"
+            data-placement="right"
+            title="Cerrar el índice del curso"
+            aria-label="Cerrar el índice del curso"
+        >
+            <i class="icon fa fa-xmark fa-fw " aria-hidden="true" ></i>
+        </button>
+        
+        <div class="drawerheadercontent hidden">
+                            <div id="courseindexdrawercontrols" class="dropdown">
+                    <button class="btn btn-icon rounded-circle mx-2"
+                            id="courseindexdrawercontrolsmenubutton"
+                            type="button"
+                            data-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            title="Opciones de índice de cursos"
+                            aria-label="Opciones de índice de cursos"
+                            aria-controls="courseindexdrawercontrolsmenu">
+                        <i class="icon fa fa-ellipsis-v fa-fw m-0" aria-hidden="true"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right" role="menu" id="courseindexdrawercontrolsmenu" aria-labelledby="courseindexdrawercontrolsmenubutton">
+                        <a class="dropdown-item"
+                           href="#"
+                           data-action="expandallcourseindexsections"
+                           role="menuitem"
+                        >
+                            <i class="icon fa fa-angles-down fa-fw " aria-hidden="true" ></i>
+                            Expandir todo
+                        </a>
+                        <a class="dropdown-item"
+                           href="#"
+                           data-action="collapseallcourseindexsections"
+                           role="menuitem"
+                        >
+                            <span class="dir-rtl-hide"><i class="icon fa fa-angles-right fa-fw " aria-hidden="true" ></i></span>
+                            <span class="dir-ltr-hide"><i class="icon fa fa-angles-left fa-fw " aria-hidden="true" ></i></span>
+                            Colapsar todo
+                        </a>
+                    </div>
+                </div>
+
+        </div>
+    </div>
+    <div class="drawercontent drag-container" data-usertour="scroller">
+                        <nav id="courseindex" class="courseindex">
+    <div id="courseindex-content">
+        <div data-region="loading-placeholder-content" aria-hidden="true" id="course-index-placeholder">
+            <ul class="placeholders list-unstyled px-5">
+                <li>
+                    <div class="col-md-6 p-0 d-flex align-items-center">
+                        <div class="bg-pulse-grey rounded-circle me-2"></div>
+                        <div class="bg-pulse-grey w-100"></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="col-md-6 p-0 d-flex align-items-center">
+                        <div class="bg-pulse-grey rounded-circle me-2"></div>
+                        <div class="bg-pulse-grey w-100"></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="col-md-6 p-0 d-flex align-items-center">
+                        <div class="bg-pulse-grey rounded-circle me-2"></div>
+                        <div class="bg-pulse-grey w-100"></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="col-md-6 p-0 d-flex align-items-center">
+                        <div class="bg-pulse-grey rounded-circle me-2"></div>
+                        <div class="bg-pulse-grey w-100"></div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    </div>
+</div>
+        <div  class="drawer drawer-right d-print-none not-initialized" data-region="fixed-drawer" id="theme_boost-drawers-blocks" data-preference="drawer-open-block" data-state="show-drawer-right" data-forceopen="" data-close-on-resize="1">
+    <div class="drawerheader">
+        <button
+            class="btn drawertoggle icon-no-margin hidden"
+            data-toggler="drawers"
+            data-action="closedrawer"
+            data-target="theme_boost-drawers-blocks"
+            data-toggle="tooltip"
+            data-placement="left"
+            title="Cerrar cajón del bloque"
+            aria-label="Cerrar cajón del bloque"
+        >
+            <i class="icon fa fa-xmark fa-fw " aria-hidden="true" ></i>
+        </button>
+        
+        <div class="drawerheadercontent hidden">
+            
+        </div>
+    </div>
+    <div class="drawercontent drag-container" data-usertour="scroller">
+                        <div class="d-print-none">
+                    
+                    <aside id="block-region-side-pre" class="block-region" data-blockregion="side-pre" data-droptarget="1" aria-labelledby="side-pre-block-region-heading"><h2 class="sr-only" id="side-pre-block-region-heading">Bloques</h2><a href="#sb-1" class="sr-only sr-only-focusable">Salta   </a>
+
+<section id="inst623"
+     class=" block_html block  card mb-3"
+     role="region"
+     data-block="html"
+     data-instance-id="623"
+          aria-labelledby="instance-623-header"
+     >
+
+    <div class="card-body p-3">
+
+            <h3 id="instance-623-header" class="h5 card-title d-inline">  </h3>
+
+
+        <div class="card-text content mt-3">
+            <div class="no-overflow"><p dir="ltr" style="text-align: center;"><img src="https://campus.saludia.academy/pluginfile.php/2837/block_html/content/Logo_SaludIA_centrado.svg" alt="" width="170" height="75" role="presentation" class="img-responsive atto_image_button_text-bottom"><br></p></div>
+            <div class="footer"></div>
+            
+        </div>
+
+    </div>
+
+</section>
+
+  <span id="sb-1"></span></aside>
+                </div>
+
+    </div>
+</div>
+    <div id="page" data-region="mainpage" data-usertour="scroller" class="drawers show-drawer-left  drag-container">
+        <div id="topofscroll" class="main-inner">
+            <div class="drawer-toggles d-flex">
+                    <div class="drawer-toggler drawer-left-toggle open-nav d-print-none">
+                        <button
+                            class="btn icon-no-margin"
+                            data-toggler="drawers"
+                            data-action="toggle"
+                            data-target="theme_boost-drawers-courseindex"
+                            data-toggle="tooltip"
+                            data-placement="right"
+                            title="Abrir índice del curso"
+                        >
+                            <span class="sr-only">Abrir índice del curso</span>
+                            <i class="icon fa fa-list fa-fw " aria-hidden="true" ></i>
+                        </button>
+                    </div>
+                    <div class="drawer-toggler drawer-right-toggle ms-auto d-print-none">
+                        <button
+                            class="btn icon-no-margin"
+                            data-toggler="drawers"
+                            data-action="toggle"
+                            data-target="theme_boost-drawers-blocks"
+                            data-toggle="tooltip"
+                            data-placement="right"
+                            title="Abrir cajón de bloques"
+                        >
+                            <span class="sr-only">Abrir cajón de bloques</span>
+                            <span class="dir-rtl-hide"><i class="icon fa fa-chevron-left fa-fw " aria-hidden="true" ></i></span>
+                            <span class="dir-ltr-hide"><i class="icon fa fa-chevron-right fa-fw " aria-hidden="true" ></i></span>
+                        </button>
+                    </div>
+            </div>
+            <header id="page-header" class="header-maxwidth d-print-none">
+    <div class="w-100">
+        <div class="d-flex flex-wrap">
+            <div id="page-navbar">
+                <nav aria-label="Camino de migas">
+    <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="https://campus.saludia.academy/course/view.php?id=12"
+                        
+                        title="Módulo 1: Introducción a la IA en la práctica sanitaria - 3ED"
+                        
+                    >
+                        M1-IIAPS-3ED
+                    </a>
+                </li>
+        
+                <li class="breadcrumb-item">
+                    <a href="https://campus.saludia.academy/course/section.php?id=163"
+                        
+                        
+                        data-section-name-for="163" 
+                    >
+                        1.3. IA con propósito: una mirada humanista e integradora desde el dato hasta el cuidado
+                    </a>
+                </li>
+        
+                <li class="breadcrumb-item">
+                    <span >
+                        1.3.3.  Crea tu Juego "Misión Quirófano" con IA - Paso a paso
+                    </span>
+                </li>
+        </ol>
+</nav>
+            </div>
+            <div class="ms-auto d-flex">
+                
+            </div>
+            <div id="course-header">
+                
+            </div>
+        </div>
+        <div class="d-flex align-items-center">
+            <div class="me-auto d-flex flex-column">
+                <div>
+                    <div class="page-context-header d-flex flex-wrap align-items-center mb-2">
+    <div class="page-header-image">
+        <div class="collaboration activityiconcontainer icon-size-6 modicon_forum"><img class="icon activityicon " aria-hidden="true" src="https://campus.saludia.academy/theme/image.php/boost/forum/1783232763/monologo?filtericon=1" alt="" /></div>
+    </div>
+    <div class="page-header-headings">
+        <h1 class="h2 mb-0">1.3.3.  Crea tu Juego "Misión Quirófano" con IA - Paso a paso</h1>
+    </div>
+</div>
+                </div>
+                <div>
+                </div>
+            </div>
+            <div class="header-actions-container ms-auto" data-region="header-actions-container">
+                <div class="header-action ms-2"></div>
+            </div>
+        </div>
+    </div>
+</header>
+                <div class="secondary-navigation d-print-none">
+                    <nav class="moremenu navigation">
+                        <ul id="moremenu-6a4e7c027a355-nav-tabs" role="menubar" class="nav more-nav nav-tabs">
+                                        <li data-key="modulepage" class="nav-item" role="none" data-forceintomoremenu="false">
+                                                    <a role="menuitem" class="nav-link active active_tree_node "
+                                                        href="https://campus.saludia.academy/mod/forum/view.php?id=2200"
+                                                        
+                                                        aria-current="true"
+                                                        data-disableactive="true"
+                                                        
+                                                    >
+                                                        Foro
+                                                    </a>
+                                        </li>
+                                        <li data-key="1" class="nav-item" role="none" data-forceintomoremenu="false">
+                                                    <a role="menuitem" class="nav-link  "
+                                                        href="https://campus.saludia.academy/mod/forum/settracking.php?id=140&amp;sesskey=CEtTnOoFtw"
+                                                        
+                                                        
+                                                        data-disableactive="true"
+                                                        tabindex="-1"
+                                                    >
+                                                        No rastrear mensajes no leídos
+                                                    </a>
+                                        </li>
+                            <li role="none" class="nav-item dropdown dropdownmoremenu d-none" data-region="morebutton">
+                                <a class="dropdown-toggle nav-link " href="#" id="moremenu-dropdown-6a4e7c027a355" role="menuitem" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="-1">
+                                    Más
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-left" data-region="moredropdown" aria-labelledby="moremenu-dropdown-6a4e7c027a355" role="menu">
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            <div id="page-content" class="pb-3 d-print-block">
+                <div id="region-main-box">
+                    <div id="region-main">
+
+                        <span class="notifications" id="user-notifications"></span>
+                            <span id="maincontent"></span>
+                            <div class="activity-header" data-for="page-activity-header">
+                                    <span class="sr-only">Requisitos de finalización</span>
+                                    <div data-region="activity-information" data-activityname="1.3.3.  Crea tu Juego &quot;Misión Quirófano&quot; con IA - Paso a paso" class="activity-information">
+
+            <div class="completion-info" data-region="completion-info">
+                    <div class="automatic-completion-conditions" data-region ="completionrequirements" role="list" aria-label="Requisitos para la finalización de 1.3.3.  Crea tu Juego &quot;Misión Quirófano&quot; con IA - Paso a paso">
+                                <div class="badge rounded-pill bg-light text-dark" role="listitem" >
+                                    <strong>Por hacer:</strong> <span class="font-weight-normal">Hacer publicaciones en el foro: 1</span>
+                                </div>
+                    </div>
+            </div>
+
+</div>
+                                    <div class="activity-description" id="intro">
+                                        <div class="no-overflow"><div class="cont-animacion w-100 mt-0 mb-0">
+  <div class="cont-icono-animado d-none d-md-flex" style="top: 80%; left: 68%; transform: scalex(-1)">
+    <div class="cuadrado-2"></div>
+  </div>
+  <div class="cont-icono-animado" style="top: 0%; left: 23%; transform: scalex(-1)">
+    <div class="cuadrado-1 color-1"></div>
+  </div>
+  <span><br></span>
+  <section class="pb-4">
+    <div class="cabecera-imagen">
+      <img src="https://static.saludia.academy/img/tarea-1" alt="">
+    </div>
+  </section>
+
+  <section class="py-4">
+    <div class="row">
+      <div class="col-12 p-0">
+        <div class="basic-box background-3 p-4 d-flex flex-column">
+          <div class="header mb-3">
+            <div class="icon-container"><i class="icon-goal"></i></div>
+            <h3 class="title">Objetivos</h3>
+          </div>
+          <div class="text-container">
+            <p>Diseña y crea el juego educativo “MISIÓN QUIRÓFANO” utilizando herramientas de inteligencia artificial, aplicando criterios de creatividad y coherencia clínica para desarrollar competencias digitales en el ámbito sanitario.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="py-4">
+  <div class="basic-cont-general-collapsibles">
+    <div class="row basic-cont-collapsibles" style="margin: 0px">
+      <div class="col-md-12 p-0">
+        <div id="collapse-parent-1" class="basic-caja-collapsible background-3">
+          <div class="basic-card">
+            <div class="card-header">
+              <a class="basic-card-link collapsed" data-toggle="collapse" data-parent="#collapse-parent-1" href="#card-1" aria-expanded="false"><span class="cont-icono"><img class="icono" src="https://static.aificc.cat/iconos/reflexiona" alt=""></span><span>Pasos a seguir para crear juego: MISIÓN QUIRÓFANO</span></a>
+            </div>
+            <div id="card-1" class="collapse" style="">
+              <div class="card-body">
+                <div class="paso-a-paso">
+                  <blockquote>
+                    <h3>⚠️ Sigue el paso a paso</h3>
+                  </blockquote>
+                  <div>
+                    <h2>Parte 1: Creación del código para la web</h2>
+                  </div>
+                  <div>
+                    <h3>
+                      <a href="https://gemini.google.com/app">1. Accedemos a Gemini</a>
+                    </h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/6753f96a-6366-4dbb-9c74-9673a101b2a0/1.5/50/50?0">
+                  </div>
+                  <div>
+                    <h3>
+                      <a href="https://gemini.google.com/app">2. Vamos a copiar y pegar el texto siguiente:</a>
+                    </h3>
+                    <div>
+                      <p>Actúa como un especialista en crear aplicaciones web educativas. Tu tarea es generar un archivo único (HTML, CSS y JavaScript) para un juego educativo sobre seguridad en pabellón llamado 'Misión Quirófano', que cumpla con estas especificaciones:</p>
+                      <p>
+                        <strong>1. Diseño con Tailwind CSS:</strong>
+                      </p>
+                      <p>* Usa Tailwind CSS para los estilos.</p>
+                      <p>* Fondo: Usa un tono clínico suave, como verde agua (bg-teal-100) o azul celeste (bg-blue-100) en lugar de rosa.</p>
+                      <p>* Contenedor: El contenido debe estar centrado en una tarjeta blanca grande, redondeada (rounded-2xl) y con sombra (shadow-2xl).</p>
+                      <p>
+                        <strong>2. Estructura del juego:</strong>
+                      </p>
+                      <p>* Pantalla de inicio: Muestra un emoji grande de personal médico (😷 o ). El mensaje de bienvenida debe decir: '¡Hola! Soy la Enfermera Play. ¿Me ayudas a preparar el pabellón?'. Incluye un campo para el nombre del jugador y un botón 'Entrar a Pabellón'.</p>
+                      <p>* Pantalla de preguntas: Incluye un emoji grande que represente el estado del jugador, la pregunta sobre seguridad/quirófano y la puntuación visible.</p>
+                      <p>* Pantalla final: Muestra un emoji de celebración, un mensaje de '¡Cirugía Segura Exitosa!' y botones para 'Volver a operar' o 'Salir'.</p>
+                      <p>
+                        <strong>3. Lógica del juego en JavaScript:</strong>
+                      </p>
+                      <p>* Al iniciar, el jugador responde 10 preguntas sobre seguridad en quirófano (ej: pausa de seguridad, lavado de manos, zona estéril) almacenadas en un array.</p>
+                      <p>* Las preguntas deben estar en lenguaje sencillo pero técnico adecuado para inducción o educación.</p>
+                      <p>* Puntuación: Inicia en 100. Correcta (+10), Incorrecta (-10).</p>
+                      <p>* El emoji cambia según la puntuación (Feliz si va bien, preocupado si baja el puntaje).</p>
+                      <p>* Al finalizar, guarda la puntuación en localStorage y muestra un Ranking con los mejores puntajes (nombre y puntos). Indica que regular si no han llegado al 80 y por encima indicamos bien hecho.</p>
+                      <p>
+                        <strong>4. Interactividad:</strong>
+                      </p>
+                      <p>* Los botones deben tener bordes redondeados y colores clínicos (azul o verde), cambiando de color al pasar el mouse (hover).</p>
+                      <p>* Genera el código completo en un solo bloque para copiar y pegar.</p>
+                      <p>
+                        <br>
+                      </p>
+                    </div>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/5edde425-f9ce-43db-81ec-c817ca43881d/2.3828827838079/51.7578125/46.246185768415?0">
+                  </div>
+                  <blockquote>
+                    <h3>💡 Hemos utilizado un prompt "muy informático", si tenemos dudas siempre le pediremos a la <a href="https://campus.saludia.academy/mod/glossary/showentry.php?eid=307&amp;displayformat=dictionary" title="1.1. Glosario: IA" class="glossary autolink concept glossaryid81" data-entryid="307">IA</a> que nos ayude a construir el prompt</h3>
+                  </blockquote>
+                  <div>
+                    <h3>
+                      <a href="https://gemini.google.com/app">3. Copiado todo el texto pulsamos en enviar</a>
+                    </h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/30d0f3fa-0d6f-4d8c-8791-ea80a51ad401/2.5/69.248050451279/61.098681243245?0">
+                  </div>
+                  <div>
+                    <h3>
+                      <a href="https://gemini.google.com/app/ed95ba3508924247">4. Nos empieza a generar el código para la web (html) necesario</a>
+                    </h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/dea3b7d7-98ab-4859-95f3-4ff0bb3c66ec/2.4595375722543/53.02734375/37.232960325534?0">
+                  </div>
+                  <div>
+                    <h3>
+                      <a href="https://gemini.google.com/app/ed95ba3508924247">5. Una vez ha finalizado lo copiamos para trasladarlo a un fichero</a>
+                    </h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/e8e16fb2-5b58-440d-867c-d9407328ade4/2.5/59.976198332222/0?0">
+                  </div>
+                  <div>
+                    <h2>Parte 2: Generar el fichero para la web</h2>
+                  </div>
+                  <div>
+                    <h3>6. Abrimos el bloc de notas en Windows (TextEdit en Mac) para poder guardar el archivo en formato html</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/d904409a-28a2-4aec-ac9b-e60af94fa4ef/1/0/0?0">
+                  </div>
+                  <div>
+                    <h3>7. Le pegamos el contenido de Gemini</h3>
+                    <div>
+                      <p>CTRL + V</p>
+                    </div>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/59890677-12eb-4b7e-b172-f778569abe33/1/0/0?0">
+                  </div>
+                  <div>
+                    <h3>8. Y lo guardamos con el nombre "index.html"</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/86d853d2-d147-49f8-ba4a-deaa5ecce0d3/1/0/0?0">
+                  </div>
+                  <blockquote>
+                    <h3>⚠️ Asegúrate que se llama index.html</h3>
+                    <div>
+                      <p>
+                        <strong>IMPORTANTE: </strong>
+                        Guarda el archivo con el nombre exacto:
+                        <em>index.html</em>
+                        .
+                      </p>
+                      <p>Si no lo llamas index.html, no funcionará bien en el siguiente paso.</p>
+                    </div>
+                  </blockquote>
+                  <div>
+                    <h2>Parte 3: Publicar el juego en GitHub Pages</h2>
+                  </div>
+                  <div>
+                    <h3>
+                      <a href="https://github.com/">9. Vamos a GitHub y nos registraremos para poder subir archivos de nuestros proyectos y poder publicarlos en la web</a>
+                    </h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/f0273691-6da9-49e3-a3ad-47862964d45f/2/100/0.80531461358989?0">
+                  </div>
+                  <div>
+                    <h3>10. Vamos a utilizar una cuenta de Google para crear la cuenta</h3>
+                    <div>
+                      <p>Recuerda que tienes más métodos, elige el que te resulte más apropiado</p>
+                    </div>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/56a983d9-c8d3-46ee-aec4-f0ba4512ba0a/2.5/79.096072167158/15.818921668362?0">
+                  </div>
+                  <div>
+                    <h3>11. Haremos clic en nuestra cuenta</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/c2e2b045-4caa-453c-ad1d-8aae70164c40/1/0/0?0">
+                  </div>
+                  <div>
+                    <h3>12. Nos pedirán el nombre del usuario (que se verá en nuestra espacio personal y público)</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/3385507d-8b17-4475-996a-7db8b7a3fa8c/1.6509908627689/100/17.12414684193?0">
+                  </div>
+                  <div>
+                    <h3>
+                      <a href="https://github.com/signup?social=true">13. Seleccionamos el país</a>
+                    </h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/f490649c-cf0c-446e-8110-5e698e8ac826/2.5/79.19921875/44.92370357106?0">
+                  </div>
+                  <div>
+                    <h3>14. Y creamos la cuenta para tener nuestro espacio web personal y gratuito</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/a20b1199-1d05-4f0b-8559-a478b9edc4d9/2.5/85.410158336163/55.483217132662?0">
+                  </div>
+                  <div>
+                    <h3>15. En mi caso me pide resolver un "Visual puzzle" para asegurarse que soy un humano</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/3b42da15-9267-4da7-b616-b691e90c6971/2.5/82.285156007856/39.004324120398?0">
+                  </div>
+                  <div>
+                    <h3>16. Una vez resuelto, accedemos a nuestra espacio personal y pulsaremos sobre "Create repository"</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/e35caa77-6fa3-468a-ac37-440e5c5cc993/2.5/1.171875/18.921668362157?0">
+                  </div>
+                  <div>
+                    <h3>
+                      <a href="https://github.com/new">17. Le pondremos un nombre, qu</a>
+                    </h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/5631f500-8234-4871-8007-4723809ea645/2.5/54.824524372816/25.666327879121?0">
+                  </div>
+                  <div>
+                    <h3>18. Nos aseguramos que sea visible públicamente marcando: "Public"</h3>
+                    <div>
+                      <p>
+                        <strong>IMPORTANTE:</strong>
+                        Si no queremos hacerlo público, lo podríamos tener "Private"
+                      </p>
+                    </div>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/17e0c566-92e4-4d89-b8a8-93b809e40dba/2.5/75.747680664062/59.23576160947?0">
+                  </div>
+                  <div>
+                    <h3>19. Y pulsamos sobre "Create repository"</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/e1e6068f-d307-4aca-92e8-037d2bc00fcf/2.5/66.19140766561/84.159464559623?0">
+                  </div>
+                  <div>
+                    <h3>20. Ahora subiremos nuestro fichero index.html pulsando sobre "uploading an existing file"</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/af4a3592-be25-4108-9d12-703141b78d3f/1/0/0?0">
+                  </div>
+                  <div>
+                    <h3>21. Elegimos nuestro fichero "index.html" de la carpeta de nuestro equipo donde lo hayamos guardado</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/f98d3cd5-54ca-49da-86e5-8da9b0cc074a/2.5/53.496703505516/33.224822594457?0">
+                  </div>
+                  <div>
+                    <h3>22. Y pulsaremos en la parte inferior sobre "Commit changes"</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/ebe27775-0026-4bba-acad-995c11ccf328/2.5/23.4375/80.020345918766?0">
+                  </div>
+                  <div>
+                    <h2>Parte 4: Vamos a hacer visible nuestro fichero en la web</h2>
+                  </div>
+                  <div>
+                    <h3>23. Ahora iremos a la parte superior "Settings"</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/7496eeb1-a829-423d-b20a-e25db6613edb/2.5/39.561769366264/6.6632756866734?0">
+                  </div>
+                  <div>
+                    <h3>24. Pulsamos en el lateral "Pages"</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/fdc9d6d7-175b-43ae-adce-b17638bd3e07/2.5/21.503905951977/65.310274669379?0">
+                  </div>
+                  <div>
+                    <h3>25. Donde dice "Branch", cambia la opción "None" por "main" y dale a Save.</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/e95e903c-4a83-49af-a2cb-f95084bf6a3f/2.5/43.964844942093/57.761951962662?0">
+                  </div>
+                  <div>
+                    <h3>
+                      26. Y pulsamos sobre "Save" para guardarlo y que sea visible
+                    </h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/945bf8f2-2f3d-4355-a9f6-db3977e394ba/2.5/46.919557452202/41.505595116989?0">
+                  </div>
+                  <blockquote>
+                    <h3>⚠️ La publicación no es inmediata, Espera 1 o 2 minutos. GitHub generará un enlace en esa misma pantalla (arriba).</h3>
+                  </blockquote>
+                  <div>
+                    <h3>27. Podemos ver ahora visible el enlace y acceder pulsando: "Visit site"</h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/3a5345e3-7b76-4851-8c52-016bbe2b5a2d/2.5/65.795288234949/24.01831191287?0">
+                  </div>
+                  <div>
+                    <h3>
+                      28. Ese enlace es el que puedes enviar por WhatsApp o poner en tus redes para que jueguen.
+                    </h3>
+                    <p></p>
+                    <img src="https://d3q7ie80jbiqey.cloudfront.net/media/image/zoom/3a26fcd3-4bf9-4cc9-a48f-cff8302bd273/2.5/50/58.474062806107?0">
+                  </div>
+                  <blockquote>
+                    <h3>💡 Tip PRO</h3>
+                    <div>
+                      <p>Si quieres cambiar las preguntas después, solo abre tu archivo index.html, busca la parte del código donde están las preguntas (el texto en español) y cámbialas manualmente, luego vuelve a subir el archivo a GitHub 😊👌.</p>
+                    </div>
+                  </blockquote>
+                  <blockquote>
+                    <h3>💡 Ahora te toca a ti 🤗</h3>
+                    <div>
+                      <p>Sigue los pasos y completa este flujo de trabajo para conseguir tu propio resultado</p>
+                    </div>
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="row">
+    <div class="col-12 p-0">
+      <div class="basic-box no-title background-5 p-4 d-flex flex-column">
+        <div class="header mb-3">
+          <div class="icon-container"><i class="icon-check"></i></div>
+        </div>
+        <div class="text-container">
+          <p class="mb-0" style="margin-top: 5px">Haz clic en <strong>Comparte tus resultados. </strong>P<span>odrás ver las respuestas de tus compañeros una vez añadas la tuya.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p class="d-flex justify-content-center justify-content-md-start mt-5">
+  <i class="fa fa-2x fa-arrow-down fadeInDown animated infinite" aria-hidden="true"> </i>
+</p></div>
+                                    </div>
+                                </div>
+                        <div role="main"><div class="container-fluid tertiary-navigation">
+    <div class="row">
+        <div class="navitem">
+                <a class="btn btn-link p-0 me-2 icon-no-margin" role="button"
+                    data-container="body" data-toggle="popover"
+                    data-placement="right" data-content="&lt;div class=&quot;no-overflow&quot;&gt;&lt;p&gt;Para realizar una búsqueda básica de una o más palabras en cualquier lugar del texto, simplemente escríbalas separadas por espacios. Se usarán todas las palabras de más de dos caracteres.&lt;/p&gt;
+
+&lt;p&gt;Para realizar una búsqueda avanzada, pulse el botón de búsqueda sin teclear nada en la caja de texto para acceder al formulario de búsqueda avanzada.&lt;/p&gt;
+&lt;/div&gt; "
+                    data-html="true" tabindex="0" data-trigger="focus" aria-label="Ayuda">
+                  <i class="icon fa fa-circle-question text-info fa-fw "  title="Ayuda con Buscar" role="img" aria-label="Ayuda con Buscar"></i>
+                </a>
+<div class="simplesearchform ">
+    <form autocomplete="off" action="https://campus.saludia.academy/mod/forum/search.php" method="get" accept-charset="utf-8" class="mform d-flex flex-wrap align-items-center simplesearchform">
+        <input type="hidden" name="id" value="12">
+    <div class="input-group">
+        <label for="searchinput-6a4e7c028a2c06a4e7c027bece7">
+            <span class="sr-only">Buscar en los foros</span>
+        </label>
+        <input type="text"
+           id="searchinput-6a4e7c028a2c06a4e7c027bece7"
+           class="form-control"
+           placeholder="Buscar en los foros"
+           aria-label="Buscar en los foros"
+           name="search"
+           data-region="input"
+           autocomplete="off"
+           value=""
+        >
+        <div class="input-group-append">
+            <button type="submit"
+                class="btn btn-submit  search-icon"
+                
+            >
+                <i class="icon fa fa-magnifying-glass fa-fw " aria-hidden="true" ></i>
+                <span class="sr-only">Buscar en los foros</span>
+            </button>
+        </div>
+
+    </div>
+    </form>
+</div>        </div>
+        <div class="navitem">
+            
+        </div>
+        <div class="ms-sm-auto navitem">
+        </div>
+    </div>
+</div><div id="discussion-list-6a4e7c028b66c6a4e7c027bece8" data-contextid="2965" data-cmid="2200" data-name="1.3.3.  Crea tu Juego &quot;Misión Quirófano&quot; con IA - Paso a paso" data-group="" data-grading-component="" data-grading-component-subtype="" data-gradable-itemtype="forum" >
+
+            <div class="alert alert-info alert-block fade in mt-3 "  role="alert" data-aria-autofocus="true">
+                Este es un foro de Preguntas y Respuestas. Para ver otras respuestas, debe primero enviar la suya
+                
+            </div>
+
+    
+
+
+    <div class="py-3">
+    </div>
+
+        <div class="forumnodiscuss alert alert-info">
+        (Aún no hay preguntas en este foro)
+        </div>
+
+</div><div id="format-tiles-js-config"  data-modalAllowedModNames="[&quot;pdf&quot;,&quot;url&quot;,&quot;html&quot;]" data-modalAllowedCmids="[]" data-defaultcourseicon="pie-chart"></div></div>
+                        
+                        
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer id="page-footer" class="footer-popover bg-white">
+            <div data-region="footer-container-popover">
+                <button class="btn btn-icon bg-secondary icon-no-margin btn-footer-popover" data-action="footer-popover" aria-label="Mostrar pie de página">
+                    <i class="icon fa fa-question fa-fw " aria-hidden="true" ></i>
+                </button>
+            </div>
+            <div class="footer-content-popover container" data-region="footer-content-popover">
+                    <div class="footer-section p-3 border-bottom">
+        
+        
+                            <div class="footer-support-link"><a href="https://campus.saludia.academy/user/contactsitesupport.php"><i class="icon fa-regular fa-envelope fa-fw " aria-hidden="true" ></i>Contactar con el soporte del sitio</a></div>
+                    </div>
+                <div class="footer-section p-3 border-bottom">
+                    <div class="logininfo">
+                        <div class="logininfo">Usted se ha identificado como <a href="https://campus.saludia.academy/user/profile.php?id=114">ADOLFO MARQUINA BARCOS</a> (<a href="https://campus.saludia.academy/login/logout.php?sesskey=CEtTnOoFtw">Cerrar sesión</a>)</div>
+                    </div>
+                    <div class="tool_usertours-resettourcontainer">
+                    </div>
+        
+                    
+                    
+<!--CARGA DE LA LIBRERÍA SWIPERJS -->
+<script type="text/javascript" src="https://static.saludia.academy/swiperjs/swiper-bundle.min.js"></script>
+<!--SCRIPT DE INICIALIZACIÓN DE SLIDER CON SWIPERJS -->
+<script defer>
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.Swiper) {
+    console.error('Swiper no está disponible');
+    return;
+  }
+
+  const sliders = document.querySelectorAll('.mySwiper');
+  if (!sliders.length) return;
+
+  sliders.forEach((slider) => {
+    const pagination = slider.querySelector('.swiper-pagination');
+    const nextBtn = slider.querySelector('.swiper-button-next');
+    const prevBtn = slider.querySelector('.swiper-button-prev');
+
+    new Swiper(slider, {
+      slidesPerView: 3,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+      },
+      breakpoints: {
+        320: { slidesPerView: 1, spaceBetween: 10 },
+        768: { slidesPerView: 2, spaceBetween: 15 },
+        1024: { slidesPerView: 3, spaceBetween: 20 },
+      },
+      navigation: {
+        nextEl: nextBtn,
+        prevEl: prevBtn,
+      },
+      pagination: {
+        el: pagination,
+        clickable: true,
+      },
+    });
+  });
+});
+</script>
+<!--FIN SCRIPT DE INICIALIZACIÓN DE SLIDER CON SWIPERJS -->
+<!-- CARGA DE LA LIBRERÍA VENOBOX -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/venobox@2.0.7/dist/venobox.min.js"></script>
+<!--SCRIPT DE INICIALIZACIÓN DE VENOBOX -->
+<script>
+    // Iniciar Venobox
+    document.addEventListener('DOMContentLoaded', function () {
+        new VenoBox({
+            selector: '.venobox' // Activa Venobox en elementos con esta clase
+        });
+    });
+</script>
+<!--FIN SCRIPT DE INICIALIZACIÓN DE VENOBOX -->
+<!--SCRIPTS PERSONALIZADOS MAGNORE -->
+<script src="https://static.saludia.academy/scripts/scripts.js?=v43" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/copiar-recursos.js?=v01" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/progreso-seccion.js?=v03" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/duracion-video.js?=v02" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/menu-flotante-seccion.js?=v15" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/modificar-area-personal.js?=v06" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/navegacion-con-memoria.js?=v06" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/panel-ayuda.js?=v04" type="text/javascript"></script>
+<<script src="https://static.saludia.academy/scripts/confetti.js?=v06" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/notificaciones-libro.js?=v03" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/add-separadores.js?=v01" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/h5p-video-comments-button.js?=v01" type="text/javascript"></script>
+<script src="https://static.saludia.academy/scripts/dotgrid.js?=v03" type="text/javascript"></script>
+<!-- FIN SCRIPTS PERSONALIZADOS MAGNORE --><script>
+//<![CDATA[
+var require = {
+    baseUrl : 'https://campus.saludia.academy/lib/requirejs.php/1783232763/',
+    // We only support AMD modules with an explicit define() statement.
+    enforceDefine: true,
+    skipDataMain: true,
+    waitSeconds : 0,
+
+    paths: {
+        jquery: 'https://campus.saludia.academy/lib/javascript.php/1783232763/lib/jquery/jquery-3.7.1.min',
+        jqueryui: 'https://campus.saludia.academy/lib/javascript.php/1783232763/lib/jquery/ui-1.13.2/jquery-ui.min',
+        jqueryprivate: 'https://campus.saludia.academy/lib/javascript.php/1783232763/lib/requirejs/jquery-private'
+    },
+
+    // Custom jquery config map.
+    map: {
+      // '*' means all modules will get 'jqueryprivate'
+      // for their 'jquery' dependency.
+      '*': { jquery: 'jqueryprivate' },
+
+      // 'jquery-private' wants the real jQuery module
+      // though. If this line was not here, there would
+      // be an unresolvable cyclic dependency.
+      jqueryprivate: { jquery: 'jquery' }
+    }
+};
+
+//]]>
+</script>
+<script src="https://campus.saludia.academy/lib/javascript.php/1783232763/lib/requirejs/require.min.js"></script>
+<script>
+//<![CDATA[
+M.util.js_pending("core/first");
+require(['core/first'], function() {
+require(['core/prefetch'])
+;
+require(["media_videojs/loader"], function(loader) {
+    loader.setUp('es');
+});;
+M.util.js_pending('filter_glossary/autolinker'); require(['filter_glossary/autolinker'], function(amd) {amd.init(); M.util.js_complete('filter_glossary/autolinker');});;
+M.util.js_pending('core_courseformat/courseeditor'); require(['core_courseformat/courseeditor'], function(amd) {amd.setViewFormat("12", {"editing":false,"supportscomponents":true,"statekey":"1783232763_1783527483","overriddenStrings":[]}); M.util.js_complete('core_courseformat/courseeditor');});;
+
+require(['core_courseformat/local/courseindex/placeholder'], function(component) {
+    component.init('course-index-placeholder');
+});
+;
+
+require(['core_courseformat/local/courseindex/drawer'], function(component) {
+    component.init('courseindex');
+});
+;
+M.util.js_pending('mod_pulse/confirmcompletion'); require(['mod_pulse/confirmcompletion'], function(amd) {amd.init(2836); M.util.js_complete('mod_pulse/confirmcompletion');});;
+M.util.js_pending('core_courseformat/local/content/activity_header'); require(['core_courseformat/local/content/activity_header'], function(amd) {amd.init(); M.util.js_complete('core_courseformat/local/content/activity_header');});;
+
+    require(['core/moremenu'], function(moremenu) {
+        moremenu(document.querySelector('#moremenu-6a4e7c027a721-navbar-nav'));
+    });
+;
+
+require(
+[
+    'jquery',
+],
+function(
+    $
+) {
+    var uniqid = "6a4e7c02822b76a4e7c027bece2";
+    var container = $('#searchinput-navbar-' + uniqid);
+    var opensearch = container.find('[data-action="opensearch"]');
+    var input = container.find('[data-region="input"]');
+    var submit = container.find('[data-action="submit"]');
+
+    submit.on('click', function(e) {
+        if (input.val() === '') {
+            e.preventDefault();
+        }
+    });
+    container.on('hidden.bs.collapse', function() {
+        opensearch.removeClass('d-none');
+        input.val('');
+    });
+    container.on('show.bs.collapse', function() {
+        opensearch.addClass('d-none');
+    });
+    container.on('shown.bs.collapse', function() {
+        input.focus();
+    });
+});
+;
+
+require(
+[
+    'jquery',
+],
+function(
+    $
+) {
+    var uniqid = "6a4e7c02826e86a4e7c027bece3";
+    var container = $('#searchinput-navbar-' + uniqid);
+    var opensearch = container.find('[data-action="opensearch"]');
+    var input = container.find('[data-region="input"]');
+    var submit = container.find('[data-action="submit"]');
+
+    submit.on('click', function(e) {
+        if (input.val() === '') {
+            e.preventDefault();
+        }
+    });
+    container.on('hidden.bs.collapse', function() {
+        opensearch.removeClass('d-none');
+        input.val('');
+    });
+    container.on('show.bs.collapse', function() {
+        opensearch.addClass('d-none');
+    });
+    container.on('shown.bs.collapse', function() {
+        input.focus();
+    });
+});
+;
+
+require(['jquery', 'message_popup/notification_popover_controller'], function($, Controller) {
+    var container = $('#nav-notification-popover-container');
+    var controller = new Controller(container);
+    controller.registerEventListeners();
+    controller.registerListNavigationEventListeners();
+});
+;
+
+require(
+[
+    'jquery',
+    'core_message/message_popover'
+],
+function(
+    $,
+    Popover
+) {
+    var toggle = $('#message-drawer-toggle-6a4e7c0283d606a4e7c027bece5');
+    Popover.init(toggle);
+});
+;
+
+    require(['core/usermenu'], function(UserMenu) {
+        UserMenu.init();
+    });
+;
+
+M.util.js_pending('theme_boost/drawers:load');
+require(['theme_boost/drawers'], function() {
+    M.util.js_complete('theme_boost/drawers:load');
+});
+;
+
+    require(['theme_boost/courseindexdrawercontrols'], function(component) {
+    component.init('courseindexdrawercontrols');
+    });
+;
+
+M.util.js_pending('theme_boost/drawers:load');
+require(['theme_boost/drawers'], function() {
+    M.util.js_complete('theme_boost/drawers:load');
+});
+;
+
+M.util.js_pending('theme_boost/drawers:load');
+require(['theme_boost/drawers'], function() {
+    M.util.js_complete('theme_boost/drawers:load');
+});
+;
+
+    require(['core/moremenu'], function(moremenu) {
+        moremenu(document.querySelector('#moremenu-6a4e7c027a355-nav-tabs'));
+    });
+;
+
+require(['theme_boost/footer-popover'], function(FooterPopover) {
+    FooterPopover.init();
+});
+;
+
+require(['jquery', 'core_message/message_drawer'], function($, MessageDrawer) {
+    var root = $('#message-drawer-6a4e7c02860ef6a4e7c027bece6');
+    MessageDrawer.init(root, '6a4e7c02860ef6a4e7c027bece6', false);
+});
+;
+
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader', 'theme_boost/drawer'], function(Loader, Drawer) {
+    Drawer.init();
+    M.util.js_complete('theme_boost/loader');
+});
+;
+
+    require(['jquery', 'mod_forum/discussion_list'], function($, View) {
+        var root = $('#discussion-list-6a4e7c028b66c6a4e7c027bece8');
+        View.init(root);
+    });
+;
+M.util.js_pending('format_tiles/course_mod_modal'); require(['format_tiles/course_mod_modal'], function(amd) {amd.init("12", false, "mod-forum-view", null, false); M.util.js_complete('format_tiles/course_mod_modal');});;
+M.util.js_pending('core/notification'); require(['core/notification'], function(amd) {amd.init(2965, []); M.util.js_complete('core/notification');});;
+M.util.js_pending('core/log'); require(['core/log'], function(amd) {amd.setConfig({"level":"warn"}); M.util.js_complete('core/log');});;
+M.util.js_pending('core/page_global'); require(['core/page_global'], function(amd) {amd.init(); M.util.js_complete('core/page_global');});;
+M.util.js_pending('core/utility'); require(['core/utility'], function(amd) {M.util.js_complete('core/utility');});;
+M.util.js_pending('core/storage_validation'); require(['core/storage_validation'], function(amd) {amd.init(1783527478); M.util.js_complete('core/storage_validation');});
+    M.util.js_complete("core/first");
+});
+//]]>
+</script>
+<script>
+//<![CDATA[
+M.str = {"moodle":{"lastmodified":"\u00daltima modificaci\u00f3n","name":"Nombre","error":"Error","info":"Informaci\u00f3n","yes":"S\u00ed","no":"No","cancel":"Cancelar","confirm":"Confirmar","areyousure":"\u00bfEst\u00e1 seguro?","closebuttontitle":"Cerrar","unknownerror":"Error desconocido","file":"Archivo","url":"URL","collapseall":"Colapsar todo","expandall":"Expandir todo"},"repository":{"type":"Tipo","size":"Tama\u00f1o","invalidjson":"Cadena JSON no v\u00e1lida","nofilesattached":"No se han adjuntado archivos","filepicker":"Selector de archivos","logout":"Salir","nofilesavailable":"No hay archivos disponibles","norepositoriesavailable":"Lo sentimos, ninguno de sus repositorios actuales puede devolver archivos en el formato solicitado.","fileexistsdialogheader":"El archivo existe","fileexistsdialog_editor":"Un archivo con ese nombre ha sido anexado al texto que Usted est\u00e1 editando","fileexistsdialog_filemanager":"Ya ha sido anexado un archivo con ese nombre","renameto":"Cambiar el nombre a \"{$a}\"","referencesexist":"Existen {$a} enlaces a este archivo","select":"Seleccionar"},"admin":{"confirmdeletecomments":"\u00bfSeguro que quiere eliminar el\/los comentario(s) seleccionados?","confirmation":"Confirmaci\u00f3n"},"debug":{"debuginfo":"Informaci\u00f3n de depuraci\u00f3n","line":"L\u00ednea","stacktrace":"Trazado de la pila (stack)"},"langconfig":{"labelsep":":"}};
+//]]>
+</script>
+<script>
+//<![CDATA[
+(function() {M.util.help_popups.setup(Y);
+ M.util.js_pending('random6a4e7c027bece9'); Y.on('domready', function() { M.util.js_complete("init");  M.util.js_complete('random6a4e7c027bece9'); });
+})();
+//]]>
+</script>
+
+                </div>
+                <div class="footer-section p-3">
+                    <div>Desarrollado por <a href="https://moodle.com">Moodle</a></div>
+                </div>
+            </div>
+        
+            <div class="footer-content-debugging footer-dark bg-dark text-light">
+                <div class="container-fluid footer-dark-inner">
+                    
+                </div>
+            </div>
+        </footer>
+    </div>
+    <div
+    id="drawer-6a4e7c02860ef6a4e7c027bece6"
+    class=" drawer bg-white hidden"
+    aria-hidden="true"
+    data-region="right-hand-drawer"
+    role="dialog"
+    tabindex="-1"
+            aria-modal="true"
+        aria-labelledby="message-drawer-header-6a4e7c02860ef6a4e7c027bece6"
+
+>
+            <div id="message-drawer-6a4e7c02860ef6a4e7c027bece6" class="message-app" data-region="message-drawer" role="region">
+            <h2 class="sr-only">Mensajería</h2>
+            <div class="closewidget text-end pe-2">
+                <a class="text-dark btn-link" data-action="closedrawer" href="#"
+                   title="Cerrar" aria-label="Cerrar"
+                >
+                    <i class="icon fa fa-xmark fa-fw " aria-hidden="true" ></i>
+                </a>
+            </div>
+            <div class="header-container position-relative" data-region="header-container">
+                <div class="hidden border-bottom p-1 px-sm-2" aria-hidden="true" data-region="view-contacts">
+                    <div class="d-flex align-items-center">
+                        <div class="align-self-stretch">
+                            <a class="h-100 d-flex align-items-center me-2" href="#" data-route-back role="button">
+                                <div class="icon-back-in-drawer">
+                                    <span class="dir-rtl-hide"><i class="icon fa fa-chevron-left fa-fw " aria-hidden="true" ></i></span>
+                                    <span class="dir-ltr-hide"><i class="icon fa fa-chevron-right fa-fw " aria-hidden="true" ></i></span>
+                                </div>
+                                <div class="icon-back-in-app">
+                                    <span class="dir-rtl-hide"><i class="icon fa fa-xmark fa-fw " aria-hidden="true" ></i></span>
+                                </div>                            </a>
+                        </div>
+                        <div>
+                            Contactos
+                        </div>
+                        <div class="ms-auto">
+                            <a href="#" data-route="view-search" role="button" aria-label="Búsqueda">
+                                <i class="icon fa fa-magnifying-glass fa-fw " aria-hidden="true" ></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>                
+                <div
+                    class="hidden bg-white position-relative border-bottom p-1 px-sm-2"
+                    aria-hidden="true"
+                    data-region="view-conversation"
+                >
+                    <div class="hidden" data-region="header-content"></div>
+                    <div class="hidden" data-region="header-edit-mode">
+                        
+                        <div class="d-flex p-2 align-items-center">
+                            Mensajes seleccionados:
+                            <span class="ms-1" data-region="message-selected-court">1</span>
+                            <button type="button" class="ms-auto btn-close" aria-label="Cancelar selección de mensaje"
+                                data-action="cancel-edit-mode">
+                                    <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div data-region="header-placeholder">
+                        <div class="d-flex">
+                            <div
+                                class="ms-2 rounded-circle bg-pulse-grey align-self-center"
+                                style="height: 38px; width: 38px"
+                            >
+                            </div>
+                            <div class="ms-2 " style="flex: 1">
+                                <div
+                                    class="mt-1 bg-pulse-grey w-75"
+                                    style="height: 16px;"
+                                >
+                                </div>
+                            </div>
+                            <div
+                                class="ms-2 bg-pulse-grey align-self-center"
+                                style="height: 16px; width: 20px"
+                            >
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="hidden position-absolute z-index-1"
+                        data-region="confirm-dialogue-container"
+                        style="top: 0; bottom: -1px; right: 0; left: 0; background: rgba(0,0,0,0.3);"
+                    ></div>
+                </div>                <div class="border-bottom p-1 px-sm-2" aria-hidden="false"  data-region="view-overview">
+                    <div class="d-flex align-items-center">
+                        <div class="input-group simplesearchform" role="group" aria-labelledby="messageoverviewgrouplabel">
+                            <span class="sr-only" id="messageoverviewgrouplabel">Buscar personas y mensajes</span>
+                            <input
+                                type="text"
+                                class="form-control"
+                                placeholder="Búsqueda"
+                                aria-label="Búsqueda"
+                                data-region="view-overview-search-input"
+                            >
+                            <div class="input-group-append">
+                                <span class="icon-no-margin btn btn-submit">
+                                    <i class="icon fa fa-magnifying-glass fa-fw " aria-hidden="true" ></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="ms-2">
+                            <a
+                                href="#"
+                                data-route="view-settings"
+                                data-route-param="114"
+                                aria-label="Ajustes"
+                                role="button"
+                            >
+                                <i class="icon fa fa-gear fa-fw " aria-hidden="true" ></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="text-end mt-sm-3">
+                        <a href="#" data-route="view-contacts" role="button">
+                            <i class="icon fa fa-user fa-fw " aria-hidden="true" ></i>
+                            Contactos
+                            <span
+                                class="badge bg-primary text-white ms-2 hidden"
+                                data-region="contact-request-count"
+                            >
+                                <span aria-hidden="true">0</span>
+                                <span class="sr-only">Hay 0 solicitudes de contacto pendientes</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hidden border-bottom p-1 px-sm-2 view-search"  aria-hidden="true" data-region="view-search">
+                    <div class="d-flex align-items-center">
+                        <a
+                            class="me-2 align-self-stretch d-flex align-items-center"
+                            href="#"
+                            data-route-back
+                            data-action="cancel-search"
+                            role="button"
+                        >
+                            <div class="icon-back-in-drawer">
+                                <span class="dir-rtl-hide"><i class="icon fa fa-chevron-left fa-fw " aria-hidden="true" ></i></span>
+                                <span class="dir-ltr-hide"><i class="icon fa fa-chevron-right fa-fw " aria-hidden="true" ></i></span>
+                            </div>
+                            <div class="icon-back-in-app">
+                                <span class="dir-rtl-hide"><i class="icon fa fa-xmark fa-fw " aria-hidden="true" ></i></span>
+                            </div>                        </a>
+                        <div class="input-group simplesearchform" role="group" aria-labelledby="messagesearchgrouplabel">
+                            <span class="sr-only" id="messagesearchgrouplabel">Buscar personas y mensajes</span>
+                            <input
+                                type="text"
+                                class="form-control"
+                                placeholder="Búsqueda"
+                                aria-label="Búsqueda"
+                                data-region="search-input"
+                            >
+                            <div class="input-group-append">
+                                <button
+                                    class="btn btn-submit icon-no-margin"
+                                    type="button"
+                                    data-action="search"
+                                    aria-label="Realizar búsqueda"
+                                    title="Realizar búsqueda"
+                                >
+                                    <span data-region="search-icon-container">
+                                        <i class="icon fa fa-magnifying-glass fa-fw " aria-hidden="true" ></i>
+                                    </span>
+                                    <span class="hidden" data-region="loading-icon-container">
+                                        <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden border-bottom p-1 px-sm-2 pb-sm-3" aria-hidden="true" data-region="view-settings">
+                    <div class="d-flex align-items-center">
+                        <div class="align-self-stretch" >
+                            <a class="h-100 d-flex me-2 align-items-center" href="#" data-route-back role="button">
+                                <div class="icon-back-in-drawer">
+                                    <span class="dir-rtl-hide"><i class="icon fa fa-chevron-left fa-fw " aria-hidden="true" ></i></span>
+                                    <span class="dir-ltr-hide"><i class="icon fa fa-chevron-right fa-fw " aria-hidden="true" ></i></span>
+                                </div>
+                                <div class="icon-back-in-app">
+                                    <span class="dir-rtl-hide"><i class="icon fa fa-xmark fa-fw " aria-hidden="true" ></i></span>
+                                </div>                            </a>
+                        </div>
+                        <div>
+                            Configuración
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="body-container position-relative" data-region="body-container">
+                
+                <div
+                    class="hidden"
+                    data-region="view-contact"
+                    aria-hidden="true"
+                >
+                    <div class="p-2 pt-3" data-region="content-container"></div>
+                </div>                <div class="hidden h-100" data-region="view-contacts" aria-hidden="true" data-user-id="114">
+                    <div class="d-flex flex-column h-100">
+                        <div class="p-3 border-bottom">
+                            <ul class="nav nav-pills nav-fill" role="tablist">
+                                <li class="nav-item">
+                                    <a
+                                        id="contacts-tab-6a4e7c02860ef6a4e7c027bece6"
+                                        class="nav-link active"
+                                        href="#contacts-tab-panel-6a4e7c02860ef6a4e7c027bece6"
+                                        data-toggle="tab"
+                                        data-action="show-contacts-section"
+                                        role="tab"
+                                        aria-controls="contacts-tab-panel-6a4e7c02860ef6a4e7c027bece6"
+                                        aria-selected="true"
+                                    >
+                                        Contactos
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a
+                                        id="requests-tab-6a4e7c02860ef6a4e7c027bece6"
+                                        class="nav-link"
+                                        href="#requests-tab-panel-6a4e7c02860ef6a4e7c027bece6"
+                                        data-toggle="tab"
+                                        data-action="show-requests-section"
+                                        role="tab"
+                                        aria-controls="requests-tab-panel-6a4e7c02860ef6a4e7c027bece6"
+                                        aria-selected="false"
+                                    >
+                                        Peticiones
+                                        <span class="badge bg-primary text-white ms-2 hidden"
+                                            data-region="contact-request-count"
+                                        >
+                                            <span aria-hidden="true">0</span>
+                                            <span class="sr-only">Hay 0 solicitudes de contacto pendientes</span>
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-content d-flex flex-column h-100">
+                                            <div
+                    class="tab-pane fade show active h-100 lazy-load-list"
+                    aria-live="polite"
+                    data-region="lazy-load-list"
+                    data-user-id="114"
+                                        id="contacts-tab-panel-6a4e7c02860ef6a4e7c027bece6"
+                    data-section="contacts"
+                    role="tabpanel"
+                    aria-labelledby="contacts-tab-6a4e7c02860ef6a4e7c027bece6"
+
+                >
+                    
+                    <div class="hidden text-center p-2" data-region="empty-message-container">
+                        No hay contactos
+                    </div>
+                    <div class="hidden list-group" data-region="content-container">
+                        
+                    </div>
+                    <div class="list-group" data-region="placeholder-container">
+                        
+                    </div>
+                    <div class="w-100 text-center p-3 hidden" data-region="loading-icon-container" >
+                        <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+                    </div>
+                </div>
+                
+                                            <div
+                    class="tab-pane fade h-100 lazy-load-list"
+                    aria-live="polite"
+                    data-region="lazy-load-list"
+                    data-user-id="114"
+                                        id="requests-tab-panel-6a4e7c02860ef6a4e7c027bece6"
+                    data-section="requests"
+                    role="tabpanel"
+                    aria-labelledby="requests-tab-6a4e7c02860ef6a4e7c027bece6"
+
+                >
+                    
+                    <div class="hidden text-center p-2" data-region="empty-message-container">
+                        No hay solicitudes de contacto
+                    </div>
+                    <div class="hidden list-group" data-region="content-container">
+                        
+                    </div>
+                    <div class="list-group" data-region="placeholder-container">
+                        
+                    </div>
+                    <div class="w-100 text-center p-3 hidden" data-region="loading-icon-container" >
+                        <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+                    </div>
+                </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div
+                    class="view-conversation hidden h-100"
+                    aria-hidden="true"
+                    data-region="view-conversation"
+                    data-user-id="114"
+                    data-midnight="1783461600"
+                    data-message-poll-min="10"
+                    data-message-poll-max="120"
+                    data-message-poll-after-max="300"
+                    style="overflow-y: auto; overflow-x: hidden"
+                >
+                    <div class="position-relative h-100" data-region="content-container" style="overflow-y: auto; overflow-x: hidden">
+                        <div class="content-message-container hidden h-100 px-2 pt-0" data-region="content-message-container" role="log" style="overflow-y: auto; overflow-x: hidden">
+                            <div class="py-3 border-bottom text-center hidden" data-region="contact-request-sent-message-container">
+                                <p class="m-0">Solicitud de contacto enviada</p>
+                                <p class="font-italic font-weight-light" data-region="text"></p>
+                            </div>
+                            <div class="p-3 text-center hidden" data-region="self-conversation-message-container">
+                                <p class="m-0">Espacio personal</p>
+                                <p class="font-italic font-weight-light" data-region="text">Guardar borradores de mensajes, notas, etc, para acceder a ellos más tarde.</p>
+                           </div>
+                            <div class="hidden text-center p-3" data-region="more-messages-loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</div>
+                        </div>
+                        <div class="p-4 w-100 h-100 hidden position-absolute z-index-1" data-region="confirm-dialogue-container" style="top: 0; background: rgba(0,0,0,0.3);">
+                            
+                            <div class="p-3 bg-white" data-region="confirm-dialogue" role="alert">
+                                <p class="text-muted" data-region="dialogue-text"></p>
+                                <div class="mb-2 custom-control custom-checkbox hidden" data-region="delete-messages-for-all-users-toggle-container">
+                                    <input type="checkbox" class="custom-control-input" id="delete-messages-for-all-users" data-region="delete-messages-for-all-users-toggle">
+                                    <label class="custom-control-label text-muted" for="delete-messages-for-all-users">
+                                        Borrar para mí y para todos los demás
+                                    </label>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-block hidden" data-action="confirm-block">
+                                    <span data-region="dialogue-button-text">Bloque</span>
+                                    <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-block hidden" data-action="confirm-unblock">
+                                    <span data-region="dialogue-button-text">Desbloquear</span>
+                                    <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-block hidden" data-action="confirm-remove-contact">
+                                    <span data-region="dialogue-button-text">Quitar</span>
+                                    <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-block hidden" data-action="confirm-add-contact">
+                                    <span data-region="dialogue-button-text">Añadir</span>
+                                    <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-block hidden" data-action="confirm-delete-selected-messages">
+                                    <span data-region="dialogue-button-text">Borrar</span>
+                                    <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-block hidden" data-action="confirm-delete-conversation">
+                                    <span data-region="dialogue-button-text">Borrar</span>
+                                    <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-block hidden" data-action="request-add-contact">
+                                    <span data-region="dialogue-button-text">Enviar solicitud de contacto</span>
+                                    <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-block hidden" data-action="accept-contact-request">
+                                    <span data-region="dialogue-button-text">Aceptar y añadir a los contactos</span>
+                                    <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-block hidden" data-action="decline-contact-request">
+                                    <span data-region="dialogue-button-text">Rechazar</span>
+                                    <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-block" data-action="okay-confirm">OK</button>
+                                <button type="button" class="btn btn-secondary btn-block" data-action="cancel-confirm">Cancelar</button>
+                            </div>
+                        </div>
+                        <div class="px-2 pb-2 pt-0" data-region="content-placeholder">
+                            <div class="h-100 d-flex flex-column">
+                                <div
+                                    class="px-2 pb-2 pt-0 bg-light h-100"
+                                    style="overflow-y: auto"
+                                >
+                                    <div class="mt-4">
+                                        <div class="mb-4">
+                                            <div class="mx-auto bg-white" style="height: 25px; width: 100px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                    </div>                                    <div class="mt-4">
+                                        <div class="mb-4">
+                                            <div class="mx-auto bg-white" style="height: 25px; width: 100px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                    </div>                                    <div class="mt-4">
+                                        <div class="mb-4">
+                                            <div class="mx-auto bg-white" style="height: 25px; width: 100px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                    </div>                                    <div class="mt-4">
+                                        <div class="mb-4">
+                                            <div class="mx-auto bg-white" style="height: 25px; width: 100px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                    </div>                                    <div class="mt-4">
+                                        <div class="mb-4">
+                                            <div class="mx-auto bg-white" style="height: 25px; width: 100px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                        <div class="d-flex flex-column p-2 bg-white rounded mb-2">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="me-2">
+                                                    <div class="rounded-circle bg-pulse-grey" style="height: 35px; width: 35px"></div>
+                                                </div>
+                                                <div class="me-4 w-75 bg-pulse-grey" style="height: 16px"></div>
+                                                <div class="ms-auto bg-pulse-grey" style="width: 35px; height: 16px"></div>
+                                            </div>
+                                            <div class="bg-pulse-grey w-100" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-100 mt-2" style="height: 16px"></div>
+                                            <div class="bg-pulse-grey w-75 mt-2" style="height: 16px"></div>
+                                        </div>
+                                    </div>                                </div>
+                            </div>                        </div>
+                    </div>
+                </div>
+                
+                <div
+                    class="hidden"
+                    aria-hidden="true"
+                    data-region="view-group-info"
+                >
+                    <div
+                        class="pt-3 h-100 d-flex flex-column"
+                        data-region="group-info-content-container"
+                        style="overflow-y: auto"
+                    ></div>
+                </div>                <div class="h-100 view-overview-body" aria-hidden="false" data-region="view-overview"  data-user-id="114">
+                    <div id="message-drawer-view-overview-container-6a4e7c02860ef6a4e7c027bece6" class="d-flex flex-column h-100" style="overflow-y: auto">
+                            
+                            
+                            <div
+                                class="section border-0 card rounded-0"
+                                data-region="view-overview-favourites"
+                            >
+                                <div id="view-overview-favourites-toggle" class="card-header rounded-0" data-region="toggle">
+                                    <button
+                                        class="btn btn-link w-100 text-start p-1 p-sm-2 d-flex rounded-0 align-items-center overview-section-toggle collapsed"
+                                        data-toggle="collapse"
+                                        data-target="#view-overview-favourites-target-6a4e7c02860ef6a4e7c027bece6"
+                                        aria-expanded="false"
+                                        aria-controls="view-overview-favourites-target-6a4e7c02860ef6a4e7c027bece6"
+                                    >
+                                        <span class="collapsed-icon-container">
+                                            <span class="dir-rtl-hide"><i class="icon fa fa-chevron-right fa-fw " aria-hidden="true" ></i></span>
+                                            <span class="dir-ltr-hide"><i class="icon fa fa-chevron-left fa-fw " aria-hidden="true" ></i></span>
+                                        </span>
+                                        <span class="expanded-icon-container">
+                                            <i class="icon fa fa-chevron-down fa-fw " aria-hidden="true" ></i>
+                                        </span>
+                                        <span class="font-weight-bold ms-1">Destacados</span>
+                                        <small
+                                            class="hidden ms-1"
+                                            data-region="section-total-count-container" aria-labelledby="view-overview-favourites-total-count-label"
+                                        >
+                                            (<span aria-hidden="true" data-region="section-total-count"></span>)
+                                            <span class="sr-only" id="view-overview-favourites-total-count-label">
+                                                 conversaciones en total
+                                            </span>
+                                        </small>
+                                        <span class="hidden ms-2" data-region="loading-icon-container">
+                                            <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+                                        </span>
+                                        <span
+                                            class="hidden badge rounded-pill bg-primary text-white ms-auto"
+                                            data-region="section-unread-count-container" aria-labelledby="view-overview-favourites-unread-count-label"
+                                        >
+                                            <span aria-hidden="true" data-region="section-unread-count"></span>
+                                            <span class="sr-only" id="view-overview-favourites-unread-count-label">
+                                                Hay  conversaciones sin leer
+                                            </span>
+                                        </span>
+                                    </button>
+                                </div>
+                                                            <div
+                                class="collapse border-bottom  lazy-load-list"
+                                aria-live="polite"
+                                data-region="lazy-load-list"
+                                data-user-id="114"
+                                            id="view-overview-favourites-target-6a4e7c02860ef6a4e7c027bece6"
+            aria-labelledby="view-overview-favourites-toggle"
+            data-parent="#message-drawer-view-overview-container-6a4e7c02860ef6a4e7c027bece6"
+
+                            >
+                                
+                                <div class="hidden text-center p-2" data-region="empty-message-container">
+                                            <p class="text-muted mt-2">Sin conversaciones destacadas</p>
+
+                                </div>
+                                <div class="hidden list-group" data-region="content-container">
+                                    
+                                </div>
+                                <div class="list-group" data-region="placeholder-container">
+                                            <div class="text-center py-2"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</div>
+
+                                </div>
+                                <div class="w-100 text-center p-3 hidden" data-region="loading-icon-container" >
+                                    <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+                                </div>
+                            </div>
+                            </div>
+                            
+                            
+                            <div
+                                class="section border-0 card rounded-0"
+                                data-region="view-overview-group-messages"
+                            >
+                                <div id="view-overview-group-messages-toggle" class="card-header rounded-0" data-region="toggle">
+                                    <button
+                                        class="btn btn-link w-100 text-start p-1 p-sm-2 d-flex rounded-0 align-items-center overview-section-toggle collapsed"
+                                        data-toggle="collapse"
+                                        data-target="#view-overview-group-messages-target-6a4e7c02860ef6a4e7c027bece6"
+                                        aria-expanded="false"
+                                        aria-controls="view-overview-group-messages-target-6a4e7c02860ef6a4e7c027bece6"
+                                    >
+                                        <span class="collapsed-icon-container">
+                                            <span class="dir-rtl-hide"><i class="icon fa fa-chevron-right fa-fw " aria-hidden="true" ></i></span>
+                                            <span class="dir-ltr-hide"><i class="icon fa fa-chevron-left fa-fw " aria-hidden="true" ></i></span>
+                                        </span>
+                                        <span class="expanded-icon-container">
+                                            <i class="icon fa fa-chevron-down fa-fw " aria-hidden="true" ></i>
+                                        </span>
+                                        <span class="font-weight-bold ms-1">Grupo</span>
+                                        <small
+                                            class="hidden ms-1"
+                                            data-region="section-total-count-container" aria-labelledby="view-overview-group-messages-total-count-label"
+                                        >
+                                            (<span aria-hidden="true" data-region="section-total-count"></span>)
+                                            <span class="sr-only" id="view-overview-group-messages-total-count-label">
+                                                 conversaciones en total
+                                            </span>
+                                        </small>
+                                        <span class="hidden ms-2" data-region="loading-icon-container">
+                                            <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+                                        </span>
+                                        <span
+                                            class="hidden badge rounded-pill bg-primary text-white ms-auto"
+                                            data-region="section-unread-count-container" aria-labelledby="view-overview-group-messages-unread-count-label"
+                                        >
+                                            <span aria-hidden="true" data-region="section-unread-count"></span>
+                                            <span class="sr-only" id="view-overview-group-messages-unread-count-label">
+                                                Hay  conversaciones sin leer
+                                            </span>
+                                        </span>
+                                    </button>
+                                </div>
+                                                            <div
+                                class="collapse border-bottom  lazy-load-list"
+                                aria-live="polite"
+                                data-region="lazy-load-list"
+                                data-user-id="114"
+                                            id="view-overview-group-messages-target-6a4e7c02860ef6a4e7c027bece6"
+            aria-labelledby="view-overview-group-messages-toggle"
+            data-parent="#message-drawer-view-overview-container-6a4e7c02860ef6a4e7c027bece6"
+
+                            >
+                                
+                                <div class="hidden text-center p-2" data-region="empty-message-container">
+                                            <p class="text-muted mt-2">No hay conversaciónes de grupo</p>
+
+                                </div>
+                                <div class="hidden list-group" data-region="content-container">
+                                    
+                                </div>
+                                <div class="list-group" data-region="placeholder-container">
+                                            <div class="text-center py-2"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</div>
+
+                                </div>
+                                <div class="w-100 text-center p-3 hidden" data-region="loading-icon-container" >
+                                    <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+                                </div>
+                            </div>
+                            </div>
+                            
+                            
+                            <div
+                                class="section border-0 card rounded-0"
+                                data-region="view-overview-messages"
+                            >
+                                <div id="view-overview-messages-toggle" class="card-header rounded-0" data-region="toggle">
+                                    <button
+                                        class="btn btn-link w-100 text-start p-1 p-sm-2 d-flex rounded-0 align-items-center overview-section-toggle collapsed"
+                                        data-toggle="collapse"
+                                        data-target="#view-overview-messages-target-6a4e7c02860ef6a4e7c027bece6"
+                                        aria-expanded="false"
+                                        aria-controls="view-overview-messages-target-6a4e7c02860ef6a4e7c027bece6"
+                                    >
+                                        <span class="collapsed-icon-container">
+                                            <span class="dir-rtl-hide"><i class="icon fa fa-chevron-right fa-fw " aria-hidden="true" ></i></span>
+                                            <span class="dir-ltr-hide"><i class="icon fa fa-chevron-left fa-fw " aria-hidden="true" ></i></span>
+                                        </span>
+                                        <span class="expanded-icon-container">
+                                            <i class="icon fa fa-chevron-down fa-fw " aria-hidden="true" ></i>
+                                        </span>
+                                        <span class="font-weight-bold ms-1">Privado</span>
+                                        <small
+                                            class="hidden ms-1"
+                                            data-region="section-total-count-container" aria-labelledby="view-overview-messages-total-count-label"
+                                        >
+                                            (<span aria-hidden="true" data-region="section-total-count"></span>)
+                                            <span class="sr-only" id="view-overview-messages-total-count-label">
+                                                 conversaciones en total
+                                            </span>
+                                        </small>
+                                        <span class="hidden ms-2" data-region="loading-icon-container">
+                                            <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+                                        </span>
+                                        <span
+                                            class="hidden badge rounded-pill bg-primary text-white ms-auto"
+                                            data-region="section-unread-count-container" aria-labelledby="view-overview-messages-unread-count-label"
+                                        >
+                                            <span aria-hidden="true" data-region="section-unread-count"></span>
+                                            <span class="sr-only" id="view-overview-messages-unread-count-label">
+                                                Hay  conversaciones sin leer
+                                            </span>
+                                        </span>
+                                    </button>
+                                </div>
+                                                            <div
+                                class="collapse border-bottom  lazy-load-list"
+                                aria-live="polite"
+                                data-region="lazy-load-list"
+                                data-user-id="114"
+                                            id="view-overview-messages-target-6a4e7c02860ef6a4e7c027bece6"
+            aria-labelledby="view-overview-messages-toggle"
+            data-parent="#message-drawer-view-overview-container-6a4e7c02860ef6a4e7c027bece6"
+
+                            >
+                                
+                                <div class="hidden text-center p-2" data-region="empty-message-container">
+                                            <p class="text-muted mt-2">No hay conversaciones privadas</p>
+
+                                </div>
+                                <div class="hidden list-group" data-region="content-container">
+                                    
+                                </div>
+                                <div class="list-group" data-region="placeholder-container">
+                                            <div class="text-center py-2"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</div>
+
+                                </div>
+                                <div class="w-100 text-center p-3 hidden" data-region="loading-icon-container" >
+                                    <span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+                                </div>
+                            </div>
+                            </div>
+                    </div>
+                </div>
+                
+                <div
+                    data-region="view-search"
+                    aria-hidden="true"
+                    class="h-100 hidden"
+                    data-user-id="114"
+                    data-users-offset="0"
+                    data-messages-offset="0"
+                    style="overflow-y: auto"
+                    
+                >
+                    <div class="hidden" data-region="search-results-container" style="overflow-y: auto">
+                        
+                        <div class="d-flex flex-column">
+                            <div class="mb-3 bg-white" data-region="all-contacts-container">
+                                <div data-region="contacts-container"  class="pt-2">
+                                    <h3 class="h6 px-2">Contactos</h3>
+                                    <div class="list-group" data-region="list"></div>
+                                </div>
+                                <div data-region="non-contacts-container" class="pt-2 border-top">
+                                    <h3 class="h6 px-2">No contactos</h3>
+                                    <div class="list-group" data-region="list"></div>
+                                </div>
+                                <div class="text-end">
+                                    <button class="btn btn-link text-primary" data-action="load-more-users">
+                                        <span data-region="button-text">Cargar más</span>
+                                        <span data-region="loading-icon-container" class="hidden"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-white" data-region="messages-container">
+                                <h3 class="h6 px-2 pt-2">Mensajes</h3>
+                                <div class="list-group" data-region="list"></div>
+                                <div class="text-end">
+                                    <button class="btn btn-link text-primary" data-action="load-more-messages">
+                                        <span data-region="button-text">Cargar más</span>
+                                        <span data-region="loading-icon-container" class="hidden"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="hidden p-3 text-center" data-region="no-results-container">No hay resultados</p>
+                        </div>                    </div>
+                    <div class="hidden" data-region="loading-placeholder">
+                        <div class="text-center pt-3 icon-size-4"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</div>
+                    </div>
+                    <div class="p-3 text-center" data-region="empty-message-container">
+                        <p>Buscar personas y mensajes</p>
+                    </div>
+                </div>                
+                <div class="h-100 hidden bg-white" aria-hidden="true" data-region="view-settings">
+                    <div class="hidden" data-region="content-container">
+                        
+                        <div data-region="settings" class="p-3">
+                            <h3 class="h6 font-weight-bold">Privacidad</h3>
+                            <p>Puede restringir quién puede enviarle mensajes</p>
+                            <div data-preference="blocknoncontacts" class="mb-3">
+                                <fieldset>
+                                    <legend class="sr-only">Aceptar mensajes desde:</legend>
+                                        <div class="custom-control custom-radio mb-2">
+                                            <input
+                                                type="radio"
+                                                name="message_blocknoncontacts"
+                                                class="custom-control-input"
+                                                id="block-noncontacts-6a4e7c02860ef6a4e7c027bece6-1"
+                                                value="1"
+                                            >
+                                            <label class="custom-control-label ms-2" for="block-noncontacts-6a4e7c02860ef6a4e7c027bece6-1">
+                                                Únicamente mis contactos
+                                            </label>
+                                        </div>
+                                        <div class="custom-control custom-radio mb-2">
+                                            <input
+                                                type="radio"
+                                                name="message_blocknoncontacts"
+                                                class="custom-control-input"
+                                                id="block-noncontacts-6a4e7c02860ef6a4e7c027bece6-0"
+                                                value="0"
+                                            >
+                                            <label class="custom-control-label ms-2" for="block-noncontacts-6a4e7c02860ef6a4e7c027bece6-0">
+                                                Mis contactos y cualquier persona de mis cursos
+                                            </label>
+                                        </div>
+                                </fieldset>
+                            </div>
+                        
+                            <div class="hidden" data-region="notification-preference-container" role="group" aria-labelledby="notification-preferences-header-6a4e7c02860ef6a4e7c027bece6">
+                                <h3 class="mb-2 mt-4 h6 font-weight-bold" id="notification-preferences-header-6a4e7c02860ef6a4e7c027bece6">Preferencias de notificación</h3>
+                            </div>
+                        
+                            <h3 class="mb-2 mt-4 h6 font-weight-bold">General</h3>
+                            <div data-preference="entertosend">
+                                <div class="custom-control custom-switch">
+                                    <input type="checkbox" class="custom-control-input" id="enter-to-send-6a4e7c02860ef6a4e7c027bece6" >
+                                    <label class="custom-control-label" for="enter-to-send-6a4e7c02860ef6a4e7c027bece6">
+                                        Usar "intro" para enviar
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-region="placeholder-container">
+                        
+                        <div class="d-flex flex-column p-3">
+                            <div class="w-25 bg-pulse-grey h6" style="height: 18px"></div>
+                            <div class="w-75 bg-pulse-grey mb-4" style="height: 18px"></div>
+                            <div class="mb-3">
+                                <div class="w-100 d-flex mb-3">
+                                    <div class="bg-pulse-grey rounded-circle" style="width: 18px; height: 18px"></div>
+                                    <div class="bg-pulse-grey w-50 ms-2" style="height: 18px"></div>
+                                </div>
+                                <div class="w-100 d-flex mb-3">
+                                    <div class="bg-pulse-grey rounded-circle" style="width: 18px; height: 18px"></div>
+                                    <div class="bg-pulse-grey w-50 ms-2" style="height: 18px"></div>
+                                </div>
+                                <div class="w-100 d-flex mb-3">
+                                    <div class="bg-pulse-grey rounded-circle" style="width: 18px; height: 18px"></div>
+                                    <div class="bg-pulse-grey w-50 ms-2" style="height: 18px"></div>
+                                </div>
+                            </div>
+                            <div class="w-50 bg-pulse-grey h6 mb-3 mt-2" style="height: 18px"></div>
+                            <div class="mb-4">
+                                <div class="w-100 d-flex mb-2 align-items-center">
+                                    <div class="bg-pulse-grey w-25" style="width: 18px; height: 27px"></div>
+                                    <div class="bg-pulse-grey w-25 ms-2" style="height: 18px"></div>
+                                </div>
+                                <div class="w-100 d-flex mb-2 align-items-center">
+                                    <div class="bg-pulse-grey w-25" style="width: 18px; height: 27px"></div>
+                                    <div class="bg-pulse-grey w-25 ms-2" style="height: 18px"></div>
+                                </div>
+                            </div>
+                            <div class="w-25 bg-pulse-grey h6 mb-3 mt-2" style="height: 18px"></div>
+                            <div class="mb-3">
+                                <div class="w-100 d-flex mb-2 align-items-center">
+                                    <div class="bg-pulse-grey w-25" style="width: 18px; height: 27px"></div>
+                                    <div class="bg-pulse-grey w-50 ms-2" style="height: 18px"></div>
+                                </div>
+                            </div>
+                        </div>                    </div>
+                </div>            </div>
+            <div class="footer-container position-relative" data-region="footer-container">
+                
+                <div
+                    class="hidden border-top bg-white position-relative"
+                    aria-hidden="true"
+                    data-region="view-conversation"
+                    data-enter-to-send="0"
+                >
+                    <div class="hidden p-sm-2" data-region="content-messages-footer-container">
+                        
+                            <div
+                                class="emoji-auto-complete-container w-100 hidden"
+                                data-region="emoji-auto-complete-container"
+                                aria-live="polite"
+                                aria-hidden="true"
+                            >
+                            </div>
+                        <div class="d-flex mt-sm-1">
+                            <textarea
+                                dir="auto"
+                                data-region="send-message-txt"
+                                class="form-control bg-light"
+                                rows="3"
+                                data-auto-rows
+                                data-min-rows="3"
+                                data-max-rows="5"
+                                aria-label="Escribe un mensaje..."
+                                placeholder="Escribe un mensaje..."
+                                style="resize: none"
+                                maxlength="4096"
+                            ></textarea>
+                        
+                            <div class="position-relative d-flex flex-column">
+                                    <div
+                                        data-region="emoji-picker-container"
+                                        class="emoji-picker-container hidden"
+                                        aria-hidden="true"
+                                    >
+                                        
+                                        <div
+                                            data-region="emoji-picker"
+                                            class="card shadow emoji-picker"
+                                        >
+                                            <div class="card-header px-1 pt-1 pb-0 d-flex justify-content-between flex-shrink-0">
+                                                <button
+                                                    class="btn btn-outline-secondary icon-no-margin category-button rounded-0 selected"
+                                                    data-action="show-category"
+                                                    data-category="Recent"
+                                                    title="Reciente"
+                                                >
+                                                    <i class="icon fa-regular fa-clock fa-fw " aria-hidden="true" ></i>
+                                                </button>
+                                                <button
+                                                    class="btn btn-outline-secondary icon-no-margin category-button rounded-0"
+                                                    data-action="show-category"
+                                                    data-category="Smileys & Emotion"
+                                                    title="Caritas sonrientes y emociones"
+                                                >
+                                                    <i class="icon fa-regular fa-face-smile fa-fw " aria-hidden="true" ></i>
+                                                </button>
+                                                <button
+                                                    class="btn btn-outline-secondary icon-no-margin category-button rounded-0"
+                                                    data-action="show-category"
+                                                    data-category="People & Body"
+                                                    title="Personas y cuerpo"
+                                                >
+                                                    <i class="icon fa fa-person fa-fw " aria-hidden="true" ></i>
+                                                </button>
+                                                <button
+                                                    class="btn btn-outline-secondary icon-no-margin category-button rounded-0"
+                                                    data-action="show-category"
+                                                    data-category="Animals & Nature"
+                                                    title="Animales y naturaleza"
+                                                >
+                                                    <i class="icon fa fa-leaf fa-fw " aria-hidden="true" ></i>
+                                                </button>
+                                                <button
+                                                    class="btn btn-outline-secondary icon-no-margin category-button rounded-0"
+                                                    data-action="show-category"
+                                                    data-category="Food & Drink"
+                                                    title="Comida y bebida"
+                                                >
+                                                    <i class="icon fa fa-pizza-slice fa-fw " aria-hidden="true" ></i>
+                                                </button>
+                                                <button
+                                                    class="btn btn-outline-secondary icon-no-margin category-button rounded-0"
+                                                    data-action="show-category"
+                                                    data-category="Travel & Places"
+                                                    title="Viaje y lugares"
+                                                >
+                                                    <i class="icon fa fa-plane fa-fw " aria-hidden="true" ></i>
+                                                </button>
+                                                <button
+                                                    class="btn btn-outline-secondary icon-no-margin category-button rounded-0"
+                                                    data-action="show-category"
+                                                    data-category="Activities"
+                                                    title="Actividades"
+                                                >
+                                                    <i class="icon fa fa-futbol fa-fw " aria-hidden="true" ></i>
+                                                </button>
+                                                <button
+                                                    class="btn btn-outline-secondary icon-no-margin category-button rounded-0"
+                                                    data-action="show-category"
+                                                    data-category="Objects"
+                                                    title="Objetos"
+                                                >
+                                                    <i class="icon fa fa-hammer fa-fw " aria-hidden="true" ></i>
+                                                </button>
+                                                <button
+                                                    class="btn btn-outline-secondary icon-no-margin category-button rounded-0"
+                                                    data-action="show-category"
+                                                    data-category="Symbols"
+                                                    title="Símbolos"
+                                                >
+                                                    <i class="icon fa fa-peace fa-fw " aria-hidden="true" ></i>
+                                                </button>
+                                                <button
+                                                    class="btn btn-outline-secondary icon-no-margin category-button rounded-0"
+                                                    data-action="show-category"
+                                                    data-category="Flags"
+                                                    title="Banderas"
+                                                >
+                                                    <i class="icon fa fa-flag fa-fw " aria-hidden="true" ></i>
+                                                </button>
+                                            </div>
+                                            <div class="card-body p-2 d-flex flex-column overflow-hidden">
+                                                <div class="input-group mb-1 flex-shrink-0">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text pe-0 bg-white text-muted">
+                                                            <i class="icon fa fa-magnifying-glass fa-fw " aria-hidden="true" ></i>
+                                                        </span>
+                                                    </div>
+                                                    <input
+                                                        type="text"
+                                                        class="form-control border-start-0"
+                                                        placeholder="Buscar"
+                                                        aria-label="Buscar"
+                                                        data-region="search-input"
+                                                    >
+                                                </div>
+                                                <div class="flex-grow-1 overflow-auto emojis-container h-100" data-region="emojis-container">
+                                                    <div class="position-relative" data-region="row-container"></div>
+                                                </div>
+                                                <div class="flex-grow-1 overflow-auto search-results-container h-100 hidden" data-region="search-results-container">
+                                                    <div class="position-relative" data-region="row-container"></div>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="card-footer d-flex flex-shrink-0"
+                                                data-region="footer"
+                                            >
+                                                <div class="emoji-preview" data-region="emoji-preview"></div>
+                                                <div data-region="emoji-short-name" class="emoji-short-name text-muted text-wrap ms-2"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class="btn btn-link btn-icon icon-size-3 ms-1"
+                                        aria-label="Selector de emoticono"
+                                        data-action="toggle-emoji-picker"
+                                    >
+                                        <i class="icon fa-regular fa-face-smile fa-fw " aria-hidden="true" ></i>
+                                    </button>
+                                <button
+                                    class="btn btn-link btn-icon icon-size-3 ms-1 mt-auto"
+                                    aria-label="Enviar mensaje"
+                                    data-action="send-message"
+                                >
+                                    <span data-region="send-icon-container"><i class="icon fa-regular fa-paper-plane fa-fw " aria-hidden="true" ></i></span>
+                                    <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden p-sm-2" data-region="content-messages-footer-edit-mode-container">
+                        
+                        <div class="d-flex p-3 justify-content-end">
+                            <button
+                                class="btn btn-link btn-icon my-1 icon-size-4"
+                                data-action="delete-selected-messages"
+                                data-toggle="tooltip"
+                                data-placement="top"
+                                title="Eliminar mensajes seleccionados"
+                            >
+                                <span data-region="icon-container"><i class="icon fa fa-trash-can fa-fw " aria-hidden="true" ></i></span>
+                                <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                                <span class="sr-only">Eliminar mensajes seleccionados</span>
+                            </button>
+                        </div>                    </div>
+                    <div class="hidden bg-secondary p-sm-3" data-region="content-messages-footer-require-contact-container">
+                        
+                        <div class="p-3 bg-white">
+                            <p data-region="title"></p>
+                            <p class="text-muted" data-region="text"></p>
+                            <button type="button" class="btn btn-primary btn-block" data-action="request-add-contact">
+                                <span data-region="dialogue-button-text">Enviar solicitud de contacto</span>
+                                <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hidden bg-secondary p-sm-3" data-region="content-messages-footer-require-unblock-container">
+                        
+                        <div class="p-3 bg-white">
+                            <p class="text-muted" data-region="text">Ha bloqueado a este usuario.</p>
+                            <button type="button" class="btn btn-primary btn-block" data-action="request-unblock">
+                                <span data-region="dialogue-button-text">Desbloquear usuario</span>
+                                <span class="hidden" data-region="loading-icon-container"><span class="loading-icon icon-no-margin"><i class="icon fa fa-spinner fa-spin fa-fw "  title="Cargando" role="img" aria-label="Cargando"></i></span>
+</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hidden bg-secondary p-sm-3" data-region="content-messages-footer-unable-to-message">
+                        
+                        <div class="p-3 bg-white">
+                            <p class="text-muted" data-region="text">No puede enviar mensajes a este usuario</p>
+                        </div>
+                    </div>
+                    <div class="p-sm-2" data-region="placeholder-container">
+                        <div class="d-flex">
+                            <div class="bg-pulse-grey w-100" style="height: 80px"></div>
+                            <div class="mx-2 mb-2 align-self-end bg-pulse-grey" style="height: 20px; width: 20px"></div>
+                        </div>                    </div>
+                    <div
+                        class="hidden position-absolute z-index-1"
+                        data-region="confirm-dialogue-container"
+                        style="top: -1px; bottom: 0; right: 0; left: 0; background: rgba(0,0,0,0.3);"
+                    ></div>
+                </div>                    <div data-region="view-overview" class="text-center">
+                        <a href="https://campus.saludia.academy/message/index.php">
+                            Ver todo
+                        </a>
+                    </div>
+            </div>
+        </div>
+
+</div>
+</div>
+
+
+</body></html>
